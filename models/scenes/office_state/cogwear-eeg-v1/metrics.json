@@ -1,0 +1,329 @@
+{
+  "scene_id": "office_state",
+  "variant_id": "eeg_cogwear",
+  "window_seconds": 20,
+  "stride_seconds_training": 10,
+  "class_score_map": {
+    "baseline": 0.0,
+    "cognitive_load": 100.0
+  },
+  "source": {
+    "dataset": "CogWear: Can we detect cognitive effort with consumer-grade wearables?",
+    "version": "1.0.0",
+    "url": "https://physionet.org/content/consumer-grade-wearables/1.0.0/",
+    "license": "Open Data Commons Open Database License v1.0",
+    "participants": 22,
+    "source_task": "relaxed baseline versus Stroop cognitive-load task",
+    "personal_baseline": "first 60 seconds of each recording session",
+    "target_gap": "Muse S AF7/AF8 approximate the local frontal Ganglion positions; conditions were separate recordings and are not real office performance validation"
+  },
+  "label_semantics": "CogWear relaxed baseline=low and Stroop cognitive load=high; raw Muse EEG; the output is a load-related model index, not productivity or health",
+  "status": "passed",
+  "selected_model": "extra_trees",
+  "feature_names": [
+    "eeg_engagement_index_delta_baseline",
+    "eeg_alpha_rel_mean_delta_baseline",
+    "eeg_theta_rel_mean",
+    "eeg_beta_rel_mean"
+  ],
+  "gate": {
+    "macro_f1": 0.65,
+    "roc_auc": 0.7,
+    "ece": 0.15,
+    "majority_margin": 0.0
+  },
+  "candidates": {
+    "logistic_regression": {
+      "macro_f1": 0.6773136285084322,
+      "roc_auc": 0.7287937411095304,
+      "ece": 0.07241419858658243,
+      "majority_macro_f1": 0.37851662404092073,
+      "subjects": 22,
+      "samples": 1215,
+      "classes": [
+        "baseline",
+        "cognitive_load"
+      ],
+      "class_counts": {
+        "cognitive_load": 740,
+        "baseline": 475
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "train_subjects": 18,
+          "test_subjects": 4,
+          "test_subject_ids": [
+            "pilot:10",
+            "survey:12",
+            "survey:15",
+            "survey:24"
+          ],
+          "macro_f1": 0.6789826491448381,
+          "roc_auc": 0.7252012650948821,
+          "decision_threshold": 0.58
+        },
+        {
+          "fold": 1,
+          "train_subjects": 18,
+          "test_subjects": 4,
+          "test_subject_ids": [
+            "pilot:5",
+            "survey:11",
+            "survey:17",
+            "survey:18"
+          ],
+          "macro_f1": 0.7724165906094717,
+          "roc_auc": 0.837875939849624,
+          "decision_threshold": 0.57
+        },
+        {
+          "fold": 2,
+          "train_subjects": 17,
+          "test_subjects": 5,
+          "test_subject_ids": [
+            "pilot:1",
+            "pilot:7",
+            "survey:21",
+            "survey:22",
+            "survey:23"
+          ],
+          "macro_f1": 0.6791381995959347,
+          "roc_auc": 0.7885527564034994,
+          "decision_threshold": 0.5599999999999999
+        },
+        {
+          "fold": 3,
+          "train_subjects": 18,
+          "test_subjects": 4,
+          "test_subject_ids": [
+            "pilot:0",
+            "pilot:6",
+            "pilot:8",
+            "pilot:9"
+          ],
+          "macro_f1": 0.6117002474372569,
+          "roc_auc": 0.684956285800422,
+          "decision_threshold": 0.58
+        },
+        {
+          "fold": 4,
+          "train_subjects": 17,
+          "test_subjects": 5,
+          "test_subject_ids": [
+            "pilot:2",
+            "pilot:4",
+            "survey:13",
+            "survey:14",
+            "survey:16"
+          ],
+          "macro_f1": 0.6077484179508237,
+          "roc_auc": 0.6809940220344844,
+          "decision_threshold": 0.5599999999999999
+        }
+      ],
+      "validation": "5-fold StratifiedGroupKFold by participant",
+      "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+      "decision_threshold": 0.57,
+      "threshold_selection": "nested inner StratifiedGroupKFold by participant; median outer-fold threshold",
+      "artifact_size_bytes": 31584,
+      "inference_ms_per_sample": 0.014366199960932136,
+      "passed": true
+    },
+    "extra_trees": {
+      "macro_f1": 0.727560169056924,
+      "roc_auc": 0.8003869132290186,
+      "ece": 0.02205219901024241,
+      "majority_macro_f1": 0.37851662404092073,
+      "subjects": 22,
+      "samples": 1215,
+      "classes": [
+        "baseline",
+        "cognitive_load"
+      ],
+      "class_counts": {
+        "cognitive_load": 740,
+        "baseline": 475
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "train_subjects": 18,
+          "test_subjects": 4,
+          "test_subject_ids": [
+            "pilot:10",
+            "survey:12",
+            "survey:15",
+            "survey:24"
+          ],
+          "macro_f1": 0.7217809364548495,
+          "roc_auc": 0.7811960897067279,
+          "decision_threshold": 0.6399999999999999
+        },
+        {
+          "fold": 1,
+          "train_subjects": 18,
+          "test_subjects": 4,
+          "test_subject_ids": [
+            "pilot:5",
+            "survey:11",
+            "survey:17",
+            "survey:18"
+          ],
+          "macro_f1": 0.808688387635756,
+          "roc_auc": 0.9295112781954887,
+          "decision_threshold": 0.5599999999999999
+        },
+        {
+          "fold": 2,
+          "train_subjects": 17,
+          "test_subjects": 5,
+          "test_subject_ids": [
+            "pilot:1",
+            "pilot:7",
+            "survey:21",
+            "survey:22",
+            "survey:23"
+          ],
+          "macro_f1": 0.7664207938180541,
+          "roc_auc": 0.8404131970064297,
+          "decision_threshold": 0.5499999999999999
+        },
+        {
+          "fold": 3,
+          "train_subjects": 18,
+          "test_subjects": 4,
+          "test_subject_ids": [
+            "pilot:0",
+            "pilot:6",
+            "pilot:8",
+            "pilot:9"
+          ],
+          "macro_f1": 0.6478154642138545,
+          "roc_auc": 0.7125414531202893,
+          "decision_threshold": 0.63
+        },
+        {
+          "fold": 4,
+          "train_subjects": 17,
+          "test_subjects": 5,
+          "test_subject_ids": [
+            "pilot:2",
+            "pilot:4",
+            "survey:13",
+            "survey:14",
+            "survey:16"
+          ],
+          "macro_f1": 0.6768701095461659,
+          "roc_auc": 0.7439355763055184,
+          "decision_threshold": 0.5499999999999999
+        }
+      ],
+      "validation": "5-fold StratifiedGroupKFold by participant",
+      "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+      "decision_threshold": 0.5599999999999999,
+      "threshold_selection": "nested inner StratifiedGroupKFold by participant; median outer-fold threshold",
+      "artifact_size_bytes": 5629889,
+      "inference_ms_per_sample": 0.4635155500145629,
+      "passed": true
+    },
+    "hist_gradient_boosting": {
+      "macro_f1": 0.6690413474513749,
+      "roc_auc": 0.7653499288762446,
+      "ece": 0.021254254582840523,
+      "majority_macro_f1": 0.37851662404092073,
+      "subjects": 22,
+      "samples": 1215,
+      "classes": [
+        "baseline",
+        "cognitive_load"
+      ],
+      "class_counts": {
+        "cognitive_load": 740,
+        "baseline": 475
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "train_subjects": 18,
+          "test_subjects": 4,
+          "test_subject_ids": [
+            "pilot:10",
+            "survey:12",
+            "survey:15",
+            "survey:24"
+          ],
+          "macro_f1": 0.6115702479338843,
+          "roc_auc": 0.7260638297872339,
+          "decision_threshold": 0.63
+        },
+        {
+          "fold": 1,
+          "train_subjects": 18,
+          "test_subjects": 4,
+          "test_subject_ids": [
+            "pilot:5",
+            "survey:11",
+            "survey:17",
+            "survey:18"
+          ],
+          "macro_f1": 0.7620779220779221,
+          "roc_auc": 0.9456453634085213,
+          "decision_threshold": 0.5099999999999999
+        },
+        {
+          "fold": 2,
+          "train_subjects": 17,
+          "test_subjects": 5,
+          "test_subject_ids": [
+            "pilot:1",
+            "pilot:7",
+            "survey:21",
+            "survey:22",
+            "survey:23"
+          ],
+          "macro_f1": 0.7263976012940387,
+          "roc_auc": 0.8098450511225889,
+          "decision_threshold": 0.5599999999999999
+        },
+        {
+          "fold": 3,
+          "train_subjects": 18,
+          "test_subjects": 4,
+          "test_subject_ids": [
+            "pilot:0",
+            "pilot:6",
+            "pilot:8",
+            "pilot:9"
+          ],
+          "macro_f1": 0.5147759103641456,
+          "roc_auc": 0.6255652698221283,
+          "decision_threshold": 0.62
+        },
+        {
+          "fold": 4,
+          "train_subjects": 17,
+          "test_subjects": 5,
+          "test_subject_ids": [
+            "pilot:2",
+            "pilot:4",
+            "survey:13",
+            "survey:14",
+            "survey:16"
+          ],
+          "macro_f1": 0.6659313725490196,
+          "roc_auc": 0.7349192233585297,
+          "decision_threshold": 0.62
+        }
+      ],
+      "validation": "5-fold StratifiedGroupKFold by participant",
+      "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+      "decision_threshold": 0.62,
+      "threshold_selection": "nested inner StratifiedGroupKFold by participant; median outer-fold threshold",
+      "artifact_size_bytes": 354280,
+      "inference_ms_per_sample": 0.035166500019840896,
+      "passed": true
+    }
+  },
+  "no_subject_overlap": true
+}

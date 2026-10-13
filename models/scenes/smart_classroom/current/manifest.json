@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "scene_id": "smart_classroom",
+  "name": "智慧课堂",
+  "description": "综合眼动行为和生理变化展示学习投入相关趋势，不推断是否理解内容。",
+  "icon": "classroom",
+  "version": "public-multimodal-2026.09.01",
+  "score_label": "学习投入度",
+  "score_direction": "higher_better",
+  "window_seconds": 15,
+  "update_seconds": 2,
+  "smoothing_alpha": 0.25,
+  "level_thresholds": [
+    40.0,
+    70.0
+  ],
+  "required_consecutive": 3,
+  "level_labels": [
+    "可能分散",
+    "状态波动",
+    "投入"
+  ],
+  "suggestions": [
+    "当前投入相关趋势偏低，可短暂休息并减少环境干扰。",
+    "状态存在波动，建议保持当前节奏并继续观察趋势。",
+    "当前投入趋势较稳定，可继续保持学习节奏。"
+  ],
+  "boundary": "仅展示公共数据训练得到的统计相关趋势，不判断知识掌握程度，也不能仅凭视线方向判断是否在思考。",
+  "unavailable_reason": "",
+  "feature_importance_path": "../bbbd-eeg-eye-wrist-v3/feature_importance.csv",
+  "provenance": [
+    {
+      "name": "Brain, Body, and Behavior Dataset (BBBD), experiment 2",
+      "url": "https://www.nature.com/articles/s41597-026-07215-1",
+      "license": "CC BY 4.0",
+      "participants": 31,
+      "source_task": "",
+      "target_gap": "",
+      "intended_role": "公开数据内部受试者分组验证来源"
+    }
+  ],
+  "variants": [
+    {
+      "variant_id": "eeg_eye_wrist_bbbd",
+      "priority": 10,
+      "modalities": [
+        "eeg",
+        "eye",
+        "wrist"
+      ],
+      "model_path": "../bbbd-eeg-eye-wrist-v3/model.joblib",
+      "feature_names": [
+        "eeg_engagement_index",
+        "blink_freq",
+        "stability",
+        "hr_delta_baseline"
+      ],
+      "class_score_map": {
+        "distracted": 0.0,
+        "engaged": 100.0
+      },
+      "confidence_middle_threshold": 0.55,
+      "feature_importance_path": "../bbbd-eeg-eye-wrist-v3/feature_importance.csv",
+      "validation": {
+        "status": "passed",
+        "method": "5-fold StratifiedGroupKFold by participant",
+        "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+        "grouped_macro_f1": 0.6670787056704619,
+        "roc_auc": 0.715790984083667,
+        "ece": 0.026266381664559593,
+        "subjects": 29,
+        "samples": 4211,
+        "selected_model": "extra_trees"
+      },
+      "level_thresholds": [
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "variant_id": "eye_wrist_bbbd",
+      "priority": 40,
+      "modalities": [
+        "eye",
+        "wrist"
+      ],
+      "model_path": "../bbbd-eye-wrist-v2/model.joblib",
+      "feature_names": [
+        "blink_freq",
+        "stability",
+        "hr_median",
+        "hr_delta_baseline"
+      ],
+      "class_score_map": {
+        "distracted": 0.0,
+        "engaged": 100.0
+      },
+      "confidence_middle_threshold": 0.55,
+      "feature_importance_path": "../bbbd-eye-wrist-v2/feature_importance.csv",
+      "validation": {
+        "status": "passed",
+        "method": "5-fold StratifiedGroupKFold by participant",
+        "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+        "grouped_macro_f1": 0.6563424936817605,
+        "roc_auc": 0.7047895645456621,
+        "ece": 0.014684546798291754,
+        "subjects": 29,
+        "samples": 4211,
+        "selected_model": "extra_trees"
+      },
+      "level_thresholds": [
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "variant_id": "legacy_eeg",
+      "priority": 50,
+      "modalities": [
+        "eeg"
+      ],
+      "model_path": "../../../attention/current/attention_model.joblib",
+      "feature_names": [
+        "alpha0",
+        "beta0",
+        "gamma0",
+        "delta0",
+        "theta0",
+        "alpha1",
+        "beta1",
+        "gamma1",
+        "delta1",
+        "theta1",
+        "alpha2",
+        "beta2",
+        "gamma2",
+        "delta2",
+        "theta2",
+        "alpha3",
+        "beta3",
+        "gamma3",
+        "delta3",
+        "theta3"
+      ],
+      "class_score_map": {
+        "0": 15,
+        "2": 85
+      },
+      "confidence_middle_threshold": 0.62,
+      "validation": {
+        "status": "legacy_public_baseline",
+        "grouped_macro_f1": 0.6826570332,
+        "roc_auc": null,
+        "ece": null,
+        "note": "历史模型未记录 ROC-AUC/ECE，只保留为 EEG 降级基线，不宣传为完整多模态模型。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "scene_id": "rest_recovery",
+  "version": "cldrive-eeg-eye-wrist-v1",
+  "source": {
+    "dataset": "CL-Drive",
+    "version": "Borealis V1",
+    "url": "https://borealisdata.ca/dataset.xhtml?persistentId=doi:10.5683/SP3/JJ2YZZ",
+    "doi": "10.5683/SP3/JJ2YZZ",
+    "license": "CC BY-NC 4.0",
+    "participants_in_synchronized_download": 21,
+    "participants_after_quality_filter": 20,
+    "synchronized_modalities": [
+      "Muse four-channel EEG",
+      "coarse gaze stability and blink events",
+      "ECG-derived heart rate and EDA-derived GSR"
+    ],
+    "deployment_features_excluded": [
+      "pupil diameter",
+      "precise gaze point",
+      "HRV",
+      "raw ECG"
+    ],
+    "known_domain_gap": "The stable endpoint is a pre-drive quiet baseline and not a medical recovery stage; ECG/EDA are reduced to local wrist-compatible HR/GSR features"
+  },
+  "feature_names": [
+    "eeg_fatigue_index_delta_baseline",
+    "eeg_alpha_rel_mean_delta_baseline",
+    "stability_delta_baseline",
+    "blink_freq",
+    "gsr_arousal_z",
+    "hr_delta_baseline"
+  ],
+  "validation": {
+    "split": "5-fold StratifiedGroupKFold by participant",
+    "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+    "macro_f1": 0.8227796614690124,
+    "roc_auc": 0.8955591667110662,
+    "ece": 0.016783744932681834,
+    "subjects": 20,
+    "samples": 548,
+    "decision_threshold": 0.42999999999999994,
+    "no_subject_overlap": true
+  },
+  "limitations": [
+    "Public-dataset population, task, and device differ from the local demonstration hardware.",
+    "Output is a statistical association for research demonstration, not a causal, clinical, or safety conclusion.",
+    "The stable endpoint is a pre-drive quiet baseline and not a medical recovery stage; ECG/EDA are reduced to local wrist-compatible HR/GSR features",
+    "non-overlapping quiet baseline endpoints=stable; Paas 5-9 active driving windows=insufficient; low-load and transition windows excluded; UI middle level is calibrated uncertainty"
+  ]
+}

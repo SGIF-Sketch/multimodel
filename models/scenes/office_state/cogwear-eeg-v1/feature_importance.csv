@@ -1,0 +1,5 @@
+feature,importance
+eeg_theta_rel_mean,0.32126293960716823
+eeg_engagement_index_delta_baseline,0.26221415725990765
+eeg_beta_rel_mean,0.2535741904617064
+eeg_alpha_rel_mean_delta_baseline,0.16294871267121772

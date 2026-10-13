@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "scene_id": "rest_recovery",
+  "name": "静息放松",
+  "description": "展示当前状态与公开数据中引导放松或压力条件的相似趋势。",
+  "icon": "leaf",
+  "version": "public-multimodal-2026.09.01",
+  "score_label": "放松状态",
+  "score_direction": "higher_better",
+  "window_seconds": 30,
+  "update_seconds": 2,
+  "smoothing_alpha": 0.15,
+  "level_thresholds": [
+    9.0,
+    29.0
+  ],
+  "required_consecutive": 3,
+  "level_labels": [
+    "压力激活",
+    "状态不确定",
+    "趋于放松"
+  ],
+  "suggestions": [
+    "当前与压力条件更相似，可减少干扰并继续观察。",
+    "当前分类不确定，建议保持安静并观察趋势变化。",
+    "当前与引导放松条件更相似，可继续保持。"
+  ],
+  "boundary": "仅表示与公开引导放松/压力条件的统计相似性，不测量纵向恢复速度、睡眠质量或健康状态，也不提供医疗结论。",
+  "unavailable_reason": "",
+  "provenance": [
+    {
+      "name": "QoL_Stress: A Multimodal Dataset of Physiological and Self-Reported Stress Responses",
+      "url": "https://zenodo.org/records/20757481",
+      "license": "CC BY 4.0",
+      "participants": 60,
+      "source_task": "guided relaxation followed by Stroop and Geometry Dash stress induction",
+      "target_gap": "phase order was fixed and heart rate is phase-level; this validates relaxation-versus-stress association, not post-stress recovery speed",
+      "intended_role": "公开数据内部受试者分组验证来源"
+    },
+    {
+      "name": "CL-Drive",
+      "url": "https://borealisdata.ca/dataset.xhtml?persistentId=doi:10.5683/SP3/JJ2YZZ",
+      "license": "CC BY-NC 4.0",
+      "participants": null,
+      "source_task": "",
+      "target_gap": "The stable endpoint is a pre-drive quiet baseline and not a medical recovery stage; ECG/EDA are reduced to local wrist-compatible HR/GSR features",
+      "intended_role": "公开数据内部受试者分组验证来源"
+    },
+    {
+      "name": "ECG and EEG stress features (Dryad)",
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.kd51c5bbf",
+      "license": "CC0 1.0",
+      "participants": 40,
+      "source_task": "",
+      "target_gap": "source gamma is 30-60 Hz and source HR is phase mean; live gamma is capped at 45/50 Hz and HR is a window median",
+      "intended_role": "公开数据内部受试者分组验证来源"
+    },
+    {
+      "name": "WESAD: Wearable Stress and Affect Detection",
+      "url": "https://ubi29.informatik.uni-siegen.de/usi/data_wesad.html",
+      "license": "Scientific, non-commercial use with attribution",
+      "participants": 15,
+      "source_task": "",
+      "target_gap": "",
+      "intended_role": "公开数据内部受试者分组验证来源"
+    }
+  ],
+  "variants": [
+    {
+      "variant_id": "wrist_qol_stress",
+      "priority": 10,
+      "modalities": [
+        "wrist"
+      ],
+      "model_path": "../qol-stress-wrist-v1/model.joblib",
+      "feature_names": [
+        "gsr_arousal_z",
+        "hr_delta_baseline",
+        "hr_median"
+      ],
+      "class_score_map": {
+        "stress": 0.0,
+        "relaxed": 100.0
+      },
+      "confidence_middle_threshold": 0.55,
+      "feature_importance_path": "../qol-stress-wrist-v1/feature_importance.csv",
+      "validation": {
+        "status": "passed",
+        "method": "5-fold StratifiedGroupKFold by participant",
+        "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+        "grouped_macro_f1": 0.9408868033768427,
+        "roc_auc": 0.9582170210975199,
+        "ece": 0.0165625386725284,
+        "subjects": 60,
+        "samples": 1068,
+        "selected_model": "hist_gradient_boosting",
+        "decision_threshold": 0.8099999999999999,
+        "decision_boundary_score": 19.0
+      },
+      "level_thresholds": [
+        9.0,
+        29.0
+      ]
+    },
+    {
+      "variant_id": "eeg_eye_wrist_cldrive",
+      "priority": 20,
+      "modalities": [
+        "eeg",
+        "eye",
+        "wrist"
+      ],
+      "model_path": "../cldrive-eeg-eye-wrist-v1/model.joblib",
+      "feature_names": [
+        "eeg_fatigue_index_delta_baseline",
+        "eeg_alpha_rel_mean_delta_baseline",
+        "stability_delta_baseline",
+        "blink_freq",
+        "gsr_arousal_z",
+        "hr_delta_baseline"
+      ],
+      "class_score_map": {
+        "insufficient": 0.0,
+        "stable": 100.0
+      },
+      "confidence_middle_threshold": 0.55,
+      "feature_importance_path": "../cldrive-eeg-eye-wrist-v1/feature_importance.csv",
+      "validation": {
+        "status": "passed",
+        "method": "5-fold StratifiedGroupKFold by participant",
+        "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+        "grouped_macro_f1": 0.8227796614690124,
+        "roc_auc": 0.8955591667110662,
+        "ece": 0.016783744932681834,
+        "subjects": 20,
+        "samples": 548,
+        "selected_model": "hist_gradient_boosting",
+        "decision_threshold": 0.42999999999999994,
+        "decision_boundary_score": 43.0
+      },
+      "level_thresholds": [
+        33.0,
+        53.0
+      ]
+    },
+    {
+      "variant_id": "eeg_wrist_dryad",
+      "priority": 30,
+      "modalities": [
+        "eeg",
+        "wrist"
+      ],
+      "model_path": "../dryad-eeg-wrist-v1/model.joblib",
+      "feature_names": [
+        "eeg_delta_rel_mean",
+        "eeg_theta_rel_mean",
+        "eeg_alpha_rel_mean",
+        "eeg_beta_rel_mean",
+        "eeg_gamma_rel_mean",
+        "eeg_beta_alpha_ratio",
+        "eeg_beta_theta_ratio",
+        "eeg_theta_beta_ratio",
+        "eeg_theta_alpha_ratio",
+        "eeg_engagement_index",
+        "eeg_focus_index",
+        "eeg_fatigue_index",
+        "hr_median",
+        "hr_delta_baseline"
+      ],
+      "class_score_map": {
+        "insufficient": 0.0,
+        "stable": 100.0
+      },
+      "confidence_middle_threshold": 0.55,
+      "feature_importance_path": "../dryad-eeg-wrist-v1/feature_importance.csv",
+      "validation": {
+        "status": "passed",
+        "method": "5-fold StratifiedGroupKFold by participant",
+        "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+        "grouped_macro_f1": 0.9539559511933082,
+        "roc_auc": 0.9884375000000001,
+        "ece": 0.05046633683684113,
+        "subjects": 40,
+        "samples": 120,
+        "selected_model": "hist_gradient_boosting"
+      },
+      "level_thresholds": [
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "variant_id": "eeg_dryad",
+      "priority": 40,
+      "modalities": [
+        "eeg"
+      ],
+      "model_path": "../dryad-eeg-v1/model.joblib",
+      "feature_names": [
+        "eeg_delta_rel_mean",
+        "eeg_theta_rel_mean",
+        "eeg_alpha_rel_mean",
+        "eeg_beta_rel_mean",
+        "eeg_gamma_rel_mean",
+        "eeg_beta_alpha_ratio",
+        "eeg_beta_theta_ratio",
+        "eeg_theta_beta_ratio",
+        "eeg_theta_alpha_ratio",
+        "eeg_engagement_index",
+        "eeg_focus_index",
+        "eeg_fatigue_index"
+      ],
+      "class_score_map": {
+        "insufficient": 0.0,
+        "stable": 100.0
+      },
+      "confidence_middle_threshold": 0.55,
+      "feature_importance_path": "../dryad-eeg-v1/feature_importance.csv",
+      "validation": {
+        "status": "passed",
+        "method": "5-fold StratifiedGroupKFold by participant",
+        "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+        "grouped_macro_f1": 0.7537619699042408,
+        "roc_auc": 0.84921875,
+        "ece": 0.09701297364653139,
+        "subjects": 40,
+        "samples": 120,
+        "selected_model": "hist_gradient_boosting"
+      },
+      "level_thresholds": [
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "variant_id": "wrist_dryad",
+      "priority": 50,
+      "modalities": [
+        "wrist"
+      ],
+      "model_path": "../dryad-wrist-v1/model.joblib",
+      "feature_names": [
+        "hr_median",
+        "hr_delta_baseline"
+      ],
+      "class_score_map": {
+        "insufficient": 0.0,
+        "stable": 100.0
+      },
+      "confidence_middle_threshold": 0.55,
+      "feature_importance_path": "../dryad-wrist-v1/feature_importance.csv",
+      "validation": {
+        "status": "passed",
+        "method": "5-fold StratifiedGroupKFold by participant",
+        "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+        "grouped_macro_f1": 0.9544592030360531,
+        "roc_auc": 0.97953125,
+        "ece": 0.03139236688660849,
+        "subjects": 40,
+        "samples": 120,
+        "selected_model": "hist_gradient_boosting"
+      },
+      "level_thresholds": [
+        40.0,
+        60.0
+      ]
+    },
+    {
+      "variant_id": "wrist_wesad",
+      "priority": 60,
+      "modalities": [
+        "wrist"
+      ],
+      "model_path": "../wesad-wrist-v1/model.joblib",
+      "feature_names": [
+        "gsr_arousal_z",
+        "gsr_raw_std",
+        "gsr_slope_per_min",
+        "hr_delta_baseline",
+        "hr_median"
+      ],
+      "class_score_map": {
+        "insufficient": 0.0,
+        "recovering": 100.0
+      },
+      "confidence_middle_threshold": 0.55,
+      "feature_importance_path": "../wesad-wrist-v1/feature_importance.csv",
+      "validation": {
+        "status": "passed",
+        "method": "5-fold StratifiedGroupKFold by participant",
+        "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+        "grouped_macro_f1": 0.8785607086583412,
+        "roc_auc": 0.9610930336603782,
+        "ece": 0.010463258407000731,
+        "subjects": 15,
+        "samples": 2529,
+        "selected_model": "extra_trees"
+      },
+      "level_thresholds": [
+        40.0,
+        60.0
+      ]
+    }
+  ],
+  "feature_importance_path": "../qol-stress-wrist-v1/feature_importance.csv"
+}

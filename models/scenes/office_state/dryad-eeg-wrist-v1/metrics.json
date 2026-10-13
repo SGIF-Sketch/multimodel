@@ -1,0 +1,410 @@
+{
+  "scene_id": "office_state",
+  "variant_id": "eeg_wrist_dryad",
+  "window_seconds": 20,
+  "stride_seconds_training": "one published phase-level observation",
+  "class_score_map": {
+    "stable": 20.0,
+    "activated": 60.0,
+    "high_load": 90.0
+  },
+  "source": {
+    "dataset": "ECG and EEG stress features (Dryad)",
+    "doi": "10.5061/dryad.kd51c5bbf",
+    "url": "https://datadryad.org/dataset/doi:10.5061/dryad.kd51c5bbf",
+    "license": "CC0 1.0",
+    "participants": 40,
+    "conditions": {
+      "EO": "eyes-open rest",
+      "AC1": "low-stress arithmetic",
+      "AC2": "high-stress arithmetic"
+    },
+    "synchronized_modalities": [
+      "EEG band power",
+      "ECG-derived mean heart rate"
+    ],
+    "deployment_mapping": {
+      "EEG electrodes": "Fp1, Fp2, P3, P4 aggregate mapped to live four-channel aggregate",
+      "ECG mean HR": "wrist window median HR"
+    },
+    "deployment_features_excluded": [
+      "HRV",
+      "gender",
+      "ECG frequency-domain features"
+    ],
+    "known_domain_gap": "source gamma is 30-60 Hz and source HR is phase mean; live gamma is capped at 45/50 Hz and HR is a window median"
+  },
+  "label_semantics": "EO=stable, AC1=activated, AC2=high_load",
+  "status": "passed",
+  "selected_model": "hist_gradient_boosting",
+  "feature_names": [
+    "eeg_delta_rel_mean",
+    "eeg_theta_rel_mean",
+    "eeg_alpha_rel_mean",
+    "eeg_beta_rel_mean",
+    "eeg_gamma_rel_mean",
+    "eeg_beta_alpha_ratio",
+    "eeg_beta_theta_ratio",
+    "eeg_theta_beta_ratio",
+    "eeg_theta_alpha_ratio",
+    "eeg_engagement_index",
+    "eeg_focus_index",
+    "eeg_fatigue_index",
+    "hr_median",
+    "hr_delta_baseline"
+  ],
+  "gate": {
+    "macro_f1": 0.6,
+    "roc_auc": 0.7,
+    "ece": 0.15,
+    "majority_margin": 0.1
+  },
+  "candidates": {
+    "logistic_regression": {
+      "macro_f1": 0.5981165124844319,
+      "roc_auc": 0.8090625,
+      "ece": 0.08613504168675513,
+      "majority_macro_f1": 0.16666666666666666,
+      "subjects": 40,
+      "samples": 120,
+      "classes": [
+        "activated",
+        "high_load",
+        "stable"
+      ],
+      "class_counts": {
+        "activated": 40,
+        "high_load": 40,
+        "stable": 40
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "train_subjects": 32,
+          "test_subjects": 8,
+          "test_subject_ids": [
+            "01",
+            "06",
+            "11",
+            "16",
+            "21",
+            "26",
+            "31",
+            "36"
+          ],
+          "macro_f1": 0.5287878787878788,
+          "roc_auc": 0.7890625,
+          "decision_threshold": null
+        },
+        {
+          "fold": 1,
+          "train_subjects": 32,
+          "test_subjects": 8,
+          "test_subject_ids": [
+            "03",
+            "07",
+            "13",
+            "17",
+            "24",
+            "27",
+            "32",
+            "37"
+          ],
+          "macro_f1": 0.6353629170966631,
+          "roc_auc": 0.8177083333333334,
+          "decision_threshold": null
+        },
+        {
+          "fold": 2,
+          "train_subjects": 32,
+          "test_subjects": 8,
+          "test_subject_ids": [
+            "04",
+            "08",
+            "14",
+            "18",
+            "25",
+            "28",
+            "33",
+            "38"
+          ],
+          "macro_f1": 0.5111111111111111,
+          "roc_auc": 0.7838541666666666,
+          "decision_threshold": null
+        },
+        {
+          "fold": 3,
+          "train_subjects": 32,
+          "test_subjects": 8,
+          "test_subject_ids": [
+            "02",
+            "09",
+            "15",
+            "19",
+            "23",
+            "29",
+            "34",
+            "39"
+          ],
+          "macro_f1": 0.5512670565302145,
+          "roc_auc": 0.8203125,
+          "decision_threshold": null
+        },
+        {
+          "fold": 4,
+          "train_subjects": 32,
+          "test_subjects": 8,
+          "test_subject_ids": [
+            "05",
+            "10",
+            "12",
+            "20",
+            "22",
+            "30",
+            "35",
+            "40"
+          ],
+          "macro_f1": 0.6349376114081996,
+          "roc_auc": 0.8645833333333334,
+          "decision_threshold": null
+        }
+      ],
+      "validation": "5-fold StratifiedGroupKFold by participant",
+      "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+      "artifact_size_bytes": 6249,
+      "inference_ms_per_sample": 0.017640249978285283,
+      "passed": false
+    },
+    "extra_trees": {
+      "macro_f1": 0.5900601456157011,
+      "roc_auc": 0.7925,
+      "ece": 0.1088750511774199,
+      "majority_macro_f1": 0.16666666666666666,
+      "subjects": 40,
+      "samples": 120,
+      "classes": [
+        "activated",
+        "high_load",
+        "stable"
+      ],
+      "class_counts": {
+        "activated": 40,
+        "high_load": 40,
+        "stable": 40
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "train_subjects": 32,
+          "test_subjects": 8,
+          "test_subject_ids": [
+            "01",
+            "06",
+            "11",
+            "16",
+            "21",
+            "26",
+            "31",
+            "36"
+          ],
+          "macro_f1": 0.3833147528799703,
+          "roc_auc": 0.7421875,
+          "decision_threshold": null
+        },
+        {
+          "fold": 1,
+          "train_subjects": 32,
+          "test_subjects": 8,
+          "test_subject_ids": [
+            "03",
+            "07",
+            "13",
+            "17",
+            "24",
+            "27",
+            "32",
+            "37"
+          ],
+          "macro_f1": 0.5622590916708564,
+          "roc_auc": 0.8255208333333334,
+          "decision_threshold": null
+        },
+        {
+          "fold": 2,
+          "train_subjects": 32,
+          "test_subjects": 8,
+          "test_subject_ids": [
+            "04",
+            "08",
+            "14",
+            "18",
+            "25",
+            "28",
+            "33",
+            "38"
+          ],
+          "macro_f1": 0.664823194234959,
+          "roc_auc": 0.8151041666666666,
+          "decision_threshold": null
+        },
+        {
+          "fold": 3,
+          "train_subjects": 32,
+          "test_subjects": 8,
+          "test_subject_ids": [
+            "02",
+            "09",
+            "15",
+            "19",
+            "23",
+            "29",
+            "34",
+            "39"
+          ],
+          "macro_f1": 0.651702786377709,
+          "roc_auc": 0.8515625,
+          "decision_threshold": null
+        },
+        {
+          "fold": 4,
+          "train_subjects": 32,
+          "test_subjects": 8,
+          "test_subject_ids": [
+            "05",
+            "10",
+            "12",
+            "20",
+            "22",
+            "30",
+            "35",
+            "40"
+          ],
+          "macro_f1": 0.618954248366013,
+          "roc_auc": 0.828125,
+          "decision_threshold": null
+        }
+      ],
+      "validation": "5-fold StratifiedGroupKFold by participant",
+      "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+      "artifact_size_bytes": 896150,
+      "inference_ms_per_sample": 0.5507351499982178,
+      "passed": false
+    },
+    "hist_gradient_boosting": {
+      "macro_f1": 0.683169934640523,
+      "roc_auc": 0.8517708333333333,
+      "ece": 0.07172110693795543,
+      "majority_macro_f1": 0.16666666666666666,
+      "subjects": 40,
+      "samples": 120,
+      "classes": [
+        "activated",
+        "high_load",
+        "stable"
+      ],
+      "class_counts": {
+        "activated": 40,
+        "high_load": 40,
+        "stable": 40
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "train_subjects": 32,
+          "test_subjects": 8,
+          "test_subject_ids": [
+            "01",
+            "06",
+            "11",
+            "16",
+            "21",
+            "26",
+            "31",
+            "36"
+          ],
+          "macro_f1": 0.5844155844155844,
+          "roc_auc": 0.78125,
+          "decision_threshold": null
+        },
+        {
+          "fold": 1,
+          "train_subjects": 32,
+          "test_subjects": 8,
+          "test_subject_ids": [
+            "03",
+            "07",
+            "13",
+            "17",
+            "24",
+            "27",
+            "32",
+            "37"
+          ],
+          "macro_f1": 0.7442810457516339,
+          "roc_auc": 0.8932291666666666,
+          "decision_threshold": null
+        },
+        {
+          "fold": 2,
+          "train_subjects": 32,
+          "test_subjects": 8,
+          "test_subject_ids": [
+            "04",
+            "08",
+            "14",
+            "18",
+            "25",
+            "28",
+            "33",
+            "38"
+          ],
+          "macro_f1": 0.7002801120448178,
+          "roc_auc": 0.8828125,
+          "decision_threshold": null
+        },
+        {
+          "fold": 3,
+          "train_subjects": 32,
+          "test_subjects": 8,
+          "test_subject_ids": [
+            "02",
+            "09",
+            "15",
+            "19",
+            "23",
+            "29",
+            "34",
+            "39"
+          ],
+          "macro_f1": 0.7843915343915344,
+          "roc_auc": 0.90625,
+          "decision_threshold": null
+        },
+        {
+          "fold": 4,
+          "train_subjects": 32,
+          "test_subjects": 8,
+          "test_subject_ids": [
+            "05",
+            "10",
+            "12",
+            "20",
+            "22",
+            "30",
+            "35",
+            "40"
+          ],
+          "macro_f1": 0.5644377409083291,
+          "roc_auc": 0.8020833333333334,
+          "decision_threshold": null
+        }
+      ],
+      "validation": "5-fold StratifiedGroupKFold by participant",
+      "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+      "artifact_size_bytes": 303783,
+      "inference_ms_per_sample": 0.09004670003196225,
+      "passed": true
+    }
+  },
+  "no_subject_overlap": true
+}

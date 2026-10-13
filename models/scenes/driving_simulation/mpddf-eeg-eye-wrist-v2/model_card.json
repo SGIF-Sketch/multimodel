@@ -1,0 +1,63 @@
+{
+  "scene_id": "driving_simulation",
+  "version": "mpddf-eeg-eye-wrist-v2",
+  "source": {
+    "dataset": "MPD-DF",
+    "url": "https://www.nature.com/articles/s41597-026-06634-4",
+    "figshare_doi": "10.6084/m9.figshare.28113164",
+    "license": "CC BY 4.0",
+    "participants": 50,
+    "synchronized_modalities": [
+      "EEG",
+      "EOG-derived blink frequency",
+      "ECG-derived median HR"
+    ],
+    "deployment_mapping": {
+      "EOG": "browser-camera eye",
+      "ECG": "wrist heart rate"
+    },
+    "label_mapping": {
+      "low_risk": [
+        0,
+        1
+      ],
+      "elevated_risk": [
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "feature_names": [
+    "eeg_delta_rel_mean",
+    "eeg_theta_rel_mean",
+    "eeg_alpha_rel_mean",
+    "eeg_beta_rel_mean",
+    "eeg_gamma_rel_mean",
+    "eeg_beta_alpha_ratio",
+    "eeg_beta_theta_ratio",
+    "eeg_theta_beta_ratio",
+    "eeg_theta_alpha_ratio",
+    "eeg_engagement_index",
+    "eeg_focus_index",
+    "eeg_fatigue_index",
+    "blink_freq",
+    "hr_median",
+    "hr_delta_baseline"
+  ],
+  "validation": {
+    "split": "5-fold StratifiedGroupKFold by participant",
+    "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+    "macro_f1": 0.6707921561867647,
+    "roc_auc": 0.8597226549518775,
+    "ece": 0.008349079962179621,
+    "subjects": 50,
+    "samples": 35781,
+    "decision_threshold": 0.7999999999999999,
+    "no_subject_overlap": true
+  },
+  "limitations": [
+    "Public-dataset population, task, and device differ from the local demonstration hardware.",
+    "Output is a statistical association for research demonstration, not a causal, clinical, or safety conclusion."
+  ]
+}

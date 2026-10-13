@@ -1,0 +1,168 @@
+{
+  "run_name": "public_eegmat_stew_eeg_only_v1",
+  "final_feature_set": "eeg_only",
+  "final_features": [
+    "alpha0",
+    "beta0",
+    "gamma0",
+    "delta0",
+    "theta0",
+    "alpha1",
+    "beta1",
+    "gamma1",
+    "delta1",
+    "theta1",
+    "alpha2",
+    "beta2",
+    "gamma2",
+    "delta2",
+    "theta2",
+    "alpha3",
+    "beta3",
+    "gamma3",
+    "delta3",
+    "theta3"
+  ],
+  "input_rows": 32778,
+  "sources": [
+    "huggingface_stew",
+    "physionet_eegmat"
+  ],
+  "feature_sets": {
+    "eeg_multimodal": {
+      "skipped": true,
+      "reason": "Missing required columns: ['gsr', 'hr', 'spo2', 'blink_freq', 'stability', 'closed_ratio', 'eye_closed', 'gaze_x', 'gaze_y', 'stress_level', 'engagement']"
+    },
+    "no_eeg": {
+      "skipped": true,
+      "reason": "Missing required columns: ['gsr', 'hr', 'spo2', 'blink_freq', 'stability', 'closed_ratio', 'eye_closed', 'gaze_x', 'gaze_y', 'stress_level', 'engagement']"
+    },
+    "eeg_only": {
+      "samples": 32778,
+      "train_samples": 26475,
+      "test_samples": 6303,
+      "groups": 84,
+      "class_counts": {
+        "0": 17442,
+        "2": 15336
+      },
+      "accuracy": 0.682690782167222,
+      "macro_f1": 0.6826570331619624,
+      "classification_report": {
+        "0": {
+          "precision": 0.7333781061114842,
+          "recall": 0.6442477876106195,
+          "f1-score": 0.6859296482412061,
+          "support": 3390.0
+        },
+        "1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "2": {
+          "precision": 0.6372932330827068,
+          "recall": 0.7274287675935461,
+          "f1-score": 0.6793844180827188,
+          "support": 2913.0
+        },
+        "accuracy": 0.682690782167222,
+        "macro avg": {
+          "precision": 0.4568904463980637,
+          "recall": 0.45722551840138853,
+          "f1-score": 0.45510468877464155,
+          "support": 6303.0
+        },
+        "weighted avg": {
+          "precision": 0.6889714370439246,
+          "recall": 0.682690782167222,
+          "f1-score": 0.6829046989390208,
+          "support": 6303.0
+        }
+      },
+      "feature_importance": [
+        {
+          "feature": "theta3",
+          "importance": 0.07510456982553257
+        },
+        {
+          "feature": "gamma1",
+          "importance": 0.07051669982057807
+        },
+        {
+          "feature": "gamma0",
+          "importance": 0.05899254396945939
+        },
+        {
+          "feature": "theta1",
+          "importance": 0.05647631078909314
+        },
+        {
+          "feature": "beta1",
+          "importance": 0.05547377686428674
+        },
+        {
+          "feature": "gamma3",
+          "importance": 0.05412622890144399
+        },
+        {
+          "feature": "beta0",
+          "importance": 0.05363633206241008
+        },
+        {
+          "feature": "delta3",
+          "importance": 0.052560670229941875
+        },
+        {
+          "feature": "alpha2",
+          "importance": 0.051403384717036246
+        },
+        {
+          "feature": "beta2",
+          "importance": 0.047960220599886895
+        },
+        {
+          "feature": "delta2",
+          "importance": 0.045407394316768386
+        },
+        {
+          "feature": "alpha1",
+          "importance": 0.045035338566850346
+        },
+        {
+          "feature": "gamma2",
+          "importance": 0.04487795939878977
+        },
+        {
+          "feature": "theta2",
+          "importance": 0.04483106649904821
+        },
+        {
+          "feature": "alpha0",
+          "importance": 0.04414640982914237
+        },
+        {
+          "feature": "beta3",
+          "importance": 0.04269794733731681
+        },
+        {
+          "feature": "alpha3",
+          "importance": 0.04203049615152084
+        },
+        {
+          "feature": "delta1",
+          "importance": 0.040277287308533444
+        },
+        {
+          "feature": "theta0",
+          "importance": 0.03840580346250643
+        },
+        {
+          "feature": "delta0",
+          "importance": 0.0360395593498544
+        }
+      ]
+    }
+  }
+}

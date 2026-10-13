@@ -1,0 +1,44 @@
+﻿# Python环境和缓存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# 本机配置
+.env
+.env.*
+!.env.example
+
+# 原始数据、训练缓存和实验输出
+/data/
+/outputs/
+*.log
+*.pid
+*.npy
+*.npz
+
+# 模型权重
+*.joblib
+*.pkl
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+
+# 压缩包、安装包和演示视频
+*.zip
+*.7z
+*.rar
+*.whl
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+
+# 本机部署交付副本
+/delivery/
+/部署相关/

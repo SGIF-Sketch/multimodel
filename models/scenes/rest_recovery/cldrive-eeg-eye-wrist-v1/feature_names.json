@@ -1,0 +1,8 @@
+[
+  "eeg_fatigue_index_delta_baseline",
+  "eeg_alpha_rel_mean_delta_baseline",
+  "stability_delta_baseline",
+  "blink_freq",
+  "gsr_arousal_z",
+  "hr_delta_baseline"
+]

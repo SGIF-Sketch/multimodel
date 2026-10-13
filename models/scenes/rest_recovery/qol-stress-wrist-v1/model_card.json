@@ -1,0 +1,37 @@
+{
+  "scene_id": "rest_recovery",
+  "version": "qol-stress-wrist-v1",
+  "source": {
+    "dataset": "QoL_Stress: A Multimodal Dataset of Physiological and Self-Reported Stress Responses",
+    "version": "1.0.0",
+    "url": "https://zenodo.org/records/20757481",
+    "doi": "10.5281/zenodo.20757481",
+    "license": "CC BY 4.0",
+    "participants": 60,
+    "source_task": "guided relaxation followed by Stroop and Geometry Dash stress induction",
+    "personal_baseline": "first 60 seconds of participant relaxation phase; median and IQR",
+    "target_gap": "phase order was fixed and heart rate is phase-level; this validates relaxation-versus-stress association, not post-stress recovery speed"
+  },
+  "feature_names": [
+    "gsr_arousal_z",
+    "hr_delta_baseline",
+    "hr_median"
+  ],
+  "validation": {
+    "split": "5-fold StratifiedGroupKFold by participant",
+    "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+    "macro_f1": 0.9408868033768427,
+    "roc_auc": 0.9582170210975199,
+    "ece": 0.0165625386725284,
+    "subjects": 60,
+    "samples": 1068,
+    "decision_threshold": 0.8099999999999999,
+    "no_subject_overlap": true
+  },
+  "limitations": [
+    "Public-dataset population, task, and device differ from the local demonstration hardware.",
+    "Output is a statistical association for research demonstration, not a causal, clinical, or safety conclusion.",
+    "phase order was fixed and heart rate is phase-level; this validates relaxation-versus-stress association, not post-stress recovery speed",
+    "guided relaxation=relaxed; cognitive/game stress phase=stress; the output is a relaxation-state model index, not a recovery diagnosis"
+  ]
+}

@@ -1,0 +1,7 @@
+feature,importance
+stability_delta_baseline,0.28716231902450773
+blink_freq,0.19819539544219644
+eeg_alpha_rel_mean_delta_baseline,0.1756034573521222
+eeg_fatigue_index_delta_baseline,0.1746837309718729
+hr_delta_baseline,0.16317720268619748
+gsr_arousal_z,0.0011778945231031546

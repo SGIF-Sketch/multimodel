@@ -1,0 +1,37 @@
+{
+  "scene_id": "office_state",
+  "version": "cogwear-eeg-wrist-v1",
+  "source": {
+    "dataset": "CogWear: Can we detect cognitive effort with consumer-grade wearables?",
+    "version": "1.0.0",
+    "url": "https://physionet.org/content/consumer-grade-wearables/1.0.0/",
+    "license": "Open Data Commons Open Database License v1.0",
+    "participants": 22,
+    "source_task": "relaxed baseline versus Stroop cognitive-load task",
+    "personal_baseline": "first 60 seconds of each recording session",
+    "target_gap": "Muse S AF7/AF8 approximate the local frontal Ganglion positions; conditions were separate recordings and are not real office performance validation"
+  },
+  "feature_names": [
+    "eeg_engagement_index_delta_baseline",
+    "eeg_alpha_rel_mean_delta_baseline",
+    "gsr_arousal_z",
+    "hr_delta_baseline"
+  ],
+  "validation": {
+    "split": "5-fold StratifiedGroupKFold by participant",
+    "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+    "macro_f1": 0.7824719470829321,
+    "roc_auc": 0.8644551920341395,
+    "ece": 0.026209929665206536,
+    "subjects": 22,
+    "samples": 1215,
+    "decision_threshold": 0.63,
+    "no_subject_overlap": true
+  },
+  "limitations": [
+    "Public-dataset population, task, and device differ from the local demonstration hardware.",
+    "Output is a statistical association for research demonstration, not a causal, clinical, or safety conclusion.",
+    "Muse S AF7/AF8 approximate the local frontal Ganglion positions; conditions were separate recordings and are not real office performance validation",
+    "CogWear relaxed baseline=low and Stroop cognitive load=high; raw Muse EEG plus Empatica EDA/BVP; the output is a load-related model index, not productivity or health"
+  ]
+}

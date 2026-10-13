@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "scene_id": "office_state",
+  "name": "认知负荷代理",
+  "description": "展示与公开认知负荷任务相似的负荷相关状态趋势。",
+  "icon": "briefcase",
+  "version": "public-multimodal-2026.09.01",
+  "score_label": "负荷相关状态",
+  "score_direction": "higher_risk",
+  "window_seconds": 20,
+  "update_seconds": 2,
+  "smoothing_alpha": 0.2,
+  "level_thresholds": [
+    53.0,
+    73.0
+  ],
+  "required_consecutive": 3,
+  "level_labels": [
+    "稳定",
+    "激活",
+    "高负荷"
+  ],
+  "suggestions": [
+    "当前生理趋势相对稳定，继续观察即可。",
+    "生理激活有所上升，可调整节奏并短暂放松。",
+    "负荷趋势偏高，建议暂停并休息后再观察。"
+  ],
+  "boundary": "仅用于认知负荷相关趋势的科研展示；当前首选模型比较 CogWear 静息基线与 Stroop 任务，尚未在真实办公室外部验证，不评价心理健康、工作表现或疾病。",
+  "unavailable_reason": "",
+  "provenance": [
+    {
+      "name": "CogWear: Can we detect cognitive effort with consumer-grade wearables?",
+      "url": "https://physionet.org/content/consumer-grade-wearables/1.0.0/",
+      "license": "Open Data Commons Open Database License v1.0",
+      "participants": 22,
+      "source_task": "relaxed baseline versus Stroop cognitive-load task",
+      "target_gap": "Muse S AF7/AF8 approximate the local frontal Ganglion positions; conditions were separate recordings and are not real office performance validation",
+      "intended_role": "公开数据内部受试者分组验证来源"
+    },
+    {
+      "name": "CL-Drive",
+      "url": "https://borealisdata.ca/dataset.xhtml?persistentId=doi:10.5683/SP3/JJ2YZZ",
+      "license": "CC BY-NC 4.0",
+      "participants": null,
+      "source_task": "",
+      "target_gap": "The source task is simulated driving rather than office work; only passive load features are transferred. ECG/EDA are reduced to local wrist-compatible HR/GSR features",
+      "intended_role": "公开数据内部受试者分组验证来源"
+    },
+    {
+      "name": "ECG and EEG stress features (Dryad)",
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.kd51c5bbf",
+      "license": "CC0 1.0",
+      "participants": 40,
+      "source_task": "",
+      "target_gap": "source gamma is 30-60 Hz and source HR is phase mean; live gamma is capped at 45/50 Hz and HR is a window median",
+      "intended_role": "公开数据内部受试者分组验证来源"
+    },
+    {
+      "name": "WESAD: Wearable Stress and Affect Detection",
+      "url": "https://ubi29.informatik.uni-siegen.de/usi/data_wesad.html",
+      "license": "Scientific, non-commercial use with attribution",
+      "participants": 15,
+      "source_task": "",
+      "target_gap": "",
+      "intended_role": "公开数据内部受试者分组验证来源"
+    }
+  ],
+  "variants": [
+    {
+      "variant_id": "eeg_wrist_cogwear",
+      "priority": 10,
+      "modalities": [
+        "eeg",
+        "wrist"
+      ],
+      "model_path": "../cogwear-eeg-wrist-v1/model.joblib",
+      "feature_names": [
+        "eeg_engagement_index_delta_baseline",
+        "eeg_alpha_rel_mean_delta_baseline",
+        "gsr_arousal_z",
+        "hr_delta_baseline"
+      ],
+      "class_score_map": {
+        "baseline": 0.0,
+        "cognitive_load": 100.0
+      },
+      "confidence_middle_threshold": 0.55,
+      "feature_importance_path": "../cogwear-eeg-wrist-v1/feature_importance.csv",
+      "validation": {
+        "status": "passed",
+        "method": "5-fold StratifiedGroupKFold by participant",
+        "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+        "grouped_macro_f1": 0.7824719470829321,
+        "roc_auc": 0.8644551920341395,
+        "ece": 0.026209929665206536,
+        "subjects": 22,
+        "samples": 1215,
+        "selected_model": "extra_trees",
+        "decision_threshold": 0.63,
+        "decision_boundary_score": 63.0
+      },
+      "level_thresholds": [
+        53.0,
+        73.0
+      ]
+    },
+    {
+      "variant_id": "eeg_cogwear",
+      "priority": 15,
+      "modalities": [
+        "eeg"
+      ],
+      "model_path": "../cogwear-eeg-v1/model.joblib",
+      "feature_names": [
+        "eeg_engagement_index_delta_baseline",
+        "eeg_alpha_rel_mean_delta_baseline",
+        "eeg_theta_rel_mean",
+        "eeg_beta_rel_mean"
+      ],
+      "class_score_map": {
+        "baseline": 0.0,
+        "cognitive_load": 100.0
+      },
+      "confidence_middle_threshold": 0.55,
+      "feature_importance_path": "../cogwear-eeg-v1/feature_importance.csv",
+      "validation": {
+        "status": "passed",
+        "method": "5-fold StratifiedGroupKFold by participant",
+        "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+        "grouped_macro_f1": 0.727560169056924,
+        "roc_auc": 0.8003869132290186,
+        "ece": 0.02205219901024241,
+        "subjects": 22,
+        "samples": 1215,
+        "selected_model": "extra_trees",
+        "decision_threshold": 0.5599999999999999,
+        "decision_boundary_score": 56.0
+      },
+      "level_thresholds": [
+        46.0,
+        66.0
+      ]
+    },
+    {
+      "variant_id": "eeg_eye_wrist_cldrive_office",
+      "priority": 20,
+      "modalities": [
+        "eeg",
+        "eye",
+        "wrist"
+      ],
+      "model_path": "../cldrive-eeg-eye-wrist-v1/model.joblib",
+      "feature_names": [
+        "eeg_engagement_index_delta_baseline",
+        "eeg_alpha_rel_mean_delta_baseline",
+        "stability_delta_baseline",
+        "blink_freq",
+        "gsr_arousal_z",
+        "hr_delta_baseline"
+      ],
+      "class_score_map": {
+        "stable": 20.0,
+        "high_load": 90.0
+      },
+      "confidence_middle_threshold": 0.55,
+      "feature_importance_path": "../cldrive-eeg-eye-wrist-v1/feature_importance.csv",
+      "validation": {
+        "status": "passed",
+        "method": "5-fold StratifiedGroupKFold by participant",
+        "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+        "grouped_macro_f1": 0.8248511362255437,
+        "roc_auc": 0.8852617146739791,
+        "ece": 0.03693972703211303,
+        "subjects": 20,
+        "samples": 812,
+        "selected_model": "extra_trees",
+        "decision_threshold": 0.4699999999999999,
+        "decision_boundary_score": 57.1
+      },
+      "level_thresholds": [
+        47.1,
+        67.1
+      ]
+    },
+    {
+      "variant_id": "eeg_wrist_dryad",
+      "priority": 30,
+      "modalities": [
+        "eeg",
+        "wrist"
+      ],
+      "model_path": "../dryad-eeg-wrist-v1/model.joblib",
+      "feature_names": [
+        "eeg_delta_rel_mean",
+        "eeg_theta_rel_mean",
+        "eeg_alpha_rel_mean",
+        "eeg_beta_rel_mean",
+        "eeg_gamma_rel_mean",
+        "eeg_beta_alpha_ratio",
+        "eeg_beta_theta_ratio",
+        "eeg_theta_beta_ratio",
+        "eeg_theta_alpha_ratio",
+        "eeg_engagement_index",
+        "eeg_focus_index",
+        "eeg_fatigue_index",
+        "hr_median",
+        "hr_delta_baseline"
+      ],
+      "class_score_map": {
+        "stable": 20.0,
+        "activated": 60.0,
+        "high_load": 90.0
+      },
+      "confidence_middle_threshold": 0.55,
+      "feature_importance_path": "../dryad-eeg-wrist-v1/feature_importance.csv",
+      "validation": {
+        "status": "passed",
+        "method": "5-fold StratifiedGroupKFold by participant",
+        "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+        "grouped_macro_f1": 0.683169934640523,
+        "roc_auc": 0.8517708333333333,
+        "ece": 0.07172110693795543,
+        "subjects": 40,
+        "samples": 120,
+        "selected_model": "hist_gradient_boosting"
+      },
+      "level_thresholds": [
+        40.0,
+        75.0
+      ]
+    },
+    {
+      "variant_id": "wrist_dryad",
+      "priority": 50,
+      "modalities": [
+        "wrist"
+      ],
+      "model_path": "../dryad-wrist-v1/model.joblib",
+      "feature_names": [
+        "hr_median",
+        "hr_delta_baseline"
+      ],
+      "class_score_map": {
+        "stable": 20.0,
+        "activated": 60.0,
+        "high_load": 90.0
+      },
+      "confidence_middle_threshold": 0.55,
+      "feature_importance_path": "../dryad-wrist-v1/feature_importance.csv",
+      "validation": {
+        "status": "passed",
+        "method": "5-fold StratifiedGroupKFold by participant",
+        "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+        "grouped_macro_f1": 0.6898469532740631,
+        "roc_auc": 0.853125,
+        "ece": 0.08279047627430268,
+        "subjects": 40,
+        "samples": 120,
+        "selected_model": "hist_gradient_boosting"
+      },
+      "level_thresholds": [
+        40.0,
+        75.0
+      ]
+    },
+    {
+      "variant_id": "wrist_wesad",
+      "priority": 60,
+      "modalities": [
+        "wrist"
+      ],
+      "model_path": "../wesad-wrist-v1/model.joblib",
+      "feature_names": [
+        "gsr_arousal_z",
+        "gsr_raw_std",
+        "gsr_slope_per_min",
+        "hr_delta_baseline",
+        "hr_median"
+      ],
+      "class_score_map": {
+        "stable": 0.0,
+        "stress": 100.0
+      },
+      "confidence_middle_threshold": 0.55,
+      "feature_importance_path": "../wesad-wrist-v1/feature_importance.csv",
+      "validation": {
+        "status": "passed",
+        "method": "5-fold StratifiedGroupKFold by participant",
+        "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+        "grouped_macro_f1": 0.899113054283474,
+        "roc_auc": 0.9726379351594944,
+        "ece": 0.025489087817498705,
+        "subjects": 15,
+        "samples": 2703,
+        "selected_model": "logistic_regression"
+      },
+      "level_thresholds": [
+        40.0,
+        60.0
+      ]
+    }
+  ],
+  "feature_importance_path": "../cogwear-eeg-wrist-v1/feature_importance.csv"
+}

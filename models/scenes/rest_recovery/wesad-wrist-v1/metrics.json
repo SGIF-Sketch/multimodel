@@ -1,0 +1,291 @@
+{
+  "scene_id": "rest_recovery",
+  "variant_id": "wrist_wesad",
+  "window_seconds": 30,
+  "stride_seconds_training": 15,
+  "class_score_map": {
+    "insufficient": 0.0,
+    "recovering": 100.0
+  },
+  "source": {
+    "dataset": "WESAD: Wearable Stress and Affect Detection",
+    "url": "https://ubi29.informatik.uni-siegen.de/usi/data_wesad.html",
+    "uci_doi": "10.24432/C57K5T",
+    "license": "Scientific, non-commercial use with attribution",
+    "participants": 15,
+    "device": "Empatica E4 wrist sensor",
+    "label_mapping": {
+      "1": "baseline",
+      "2": "stress",
+      "3": "amusement",
+      "4": "meditation"
+    }
+  },
+  "status": "passed",
+  "selected_model": "extra_trees",
+  "feature_names": [
+    "gsr_arousal_z",
+    "gsr_raw_std",
+    "gsr_slope_per_min",
+    "hr_delta_baseline",
+    "hr_median"
+  ],
+  "gate": {
+    "macro_f1": 0.65,
+    "roc_auc": 0.7,
+    "ece": 0.15,
+    "majority_margin": 0.0
+  },
+  "candidates": {
+    "logistic_regression": {
+      "macro_f1": 0.8442421685360628,
+      "roc_auc": 0.94534088789174,
+      "ece": 0.0417909329896895,
+      "majority_macro_f1": 0.4273097826086957,
+      "subjects": 15,
+      "samples": 2529,
+      "classes": [
+        "insufficient",
+        "recovering"
+      ],
+      "class_counts": {
+        "recovering": 1887,
+        "insufficient": 642
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "train_subjects": 12,
+          "test_subjects": 3,
+          "test_subject_ids": [
+            "S10",
+            "S13",
+            "S17"
+          ],
+          "macro_f1": 0.9086446032956021,
+          "roc_auc": 0.9567941952506597
+        },
+        {
+          "fold": 1,
+          "train_subjects": 12,
+          "test_subjects": 3,
+          "test_subject_ids": [
+            "S5",
+            "S8",
+            "S9"
+          ],
+          "macro_f1": 0.7275165385303057,
+          "roc_auc": 0.9088391510116354
+        },
+        {
+          "fold": 2,
+          "train_subjects": 12,
+          "test_subjects": 3,
+          "test_subject_ids": [
+            "S14",
+            "S2",
+            "S6"
+          ],
+          "macro_f1": 0.7935323383084577,
+          "roc_auc": 0.9771581769436997
+        },
+        {
+          "fold": 3,
+          "train_subjects": 12,
+          "test_subjects": 3,
+          "test_subject_ids": [
+            "S3",
+            "S4",
+            "S7"
+          ],
+          "macro_f1": 0.9099157334451453,
+          "roc_auc": 0.9856858674969728
+        },
+        {
+          "fold": 4,
+          "train_subjects": 12,
+          "test_subjects": 3,
+          "test_subject_ids": [
+            "S11",
+            "S15",
+            "S16"
+          ],
+          "macro_f1": 0.8581890547263682,
+          "roc_auc": 0.9515529706369401
+        }
+      ],
+      "validation": "5-fold StratifiedGroupKFold by participant",
+      "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+      "artifact_size_bytes": 63151,
+      "inference_ms_per_sample": 0.01639859998249449,
+      "passed": true
+    },
+    "extra_trees": {
+      "macro_f1": 0.8785607086583412,
+      "roc_auc": 0.9610930336603782,
+      "ece": 0.010463258407000731,
+      "majority_macro_f1": 0.4273097826086957,
+      "subjects": 15,
+      "samples": 2529,
+      "classes": [
+        "insufficient",
+        "recovering"
+      ],
+      "class_counts": {
+        "recovering": 1887,
+        "insufficient": 642
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "train_subjects": 12,
+          "test_subjects": 3,
+          "test_subject_ids": [
+            "S10",
+            "S13",
+            "S17"
+          ],
+          "macro_f1": 0.9243448113761898,
+          "roc_auc": 0.9755936675461742
+        },
+        {
+          "fold": 1,
+          "train_subjects": 12,
+          "test_subjects": 3,
+          "test_subject_ids": [
+            "S5",
+            "S8",
+            "S9"
+          ],
+          "macro_f1": 0.8013834586466165,
+          "roc_auc": 0.9301258602517205
+        },
+        {
+          "fold": 2,
+          "train_subjects": 12,
+          "test_subjects": 3,
+          "test_subject_ids": [
+            "S14",
+            "S2",
+            "S6"
+          ],
+          "macro_f1": 0.9201759864693819,
+          "roc_auc": 0.9820911528150135
+        },
+        {
+          "fold": 3,
+          "train_subjects": 12,
+          "test_subjects": 3,
+          "test_subject_ids": [
+            "S3",
+            "S4",
+            "S7"
+          ],
+          "macro_f1": 0.9374431090398714,
+          "roc_auc": 0.9907455457533298
+        },
+        {
+          "fold": 4,
+          "train_subjects": 12,
+          "test_subjects": 3,
+          "test_subject_ids": [
+            "S11",
+            "S15",
+            "S16"
+          ],
+          "macro_f1": 0.8189900426742531,
+          "roc_auc": 0.9453733995718729
+        }
+      ],
+      "validation": "5-fold StratifiedGroupKFold by participant",
+      "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+      "artifact_size_bytes": 5569092,
+      "inference_ms_per_sample": 0.48634455000865273,
+      "passed": true
+    },
+    "hist_gradient_boosting": {
+      "macro_f1": 0.8624324608781102,
+      "roc_auc": 0.9503819377376277,
+      "ece": 0.019258663192938882,
+      "majority_macro_f1": 0.4273097826086957,
+      "subjects": 15,
+      "samples": 2529,
+      "classes": [
+        "insufficient",
+        "recovering"
+      ],
+      "class_counts": {
+        "recovering": 1887,
+        "insufficient": 642
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "train_subjects": 12,
+          "test_subjects": 3,
+          "test_subject_ids": [
+            "S10",
+            "S13",
+            "S17"
+          ],
+          "macro_f1": 0.8468447035032416,
+          "roc_auc": 0.9225128045941332
+        },
+        {
+          "fold": 1,
+          "train_subjects": 12,
+          "test_subjects": 3,
+          "test_subject_ids": [
+            "S5",
+            "S8",
+            "S9"
+          ],
+          "macro_f1": 0.8479303152987363,
+          "roc_auc": 0.9412858825717652
+        },
+        {
+          "fold": 2,
+          "train_subjects": 12,
+          "test_subjects": 3,
+          "test_subject_ids": [
+            "S14",
+            "S2",
+            "S6"
+          ],
+          "macro_f1": 0.7919799498746867,
+          "roc_auc": 0.9779946380697051
+        },
+        {
+          "fold": 3,
+          "train_subjects": 12,
+          "test_subjects": 3,
+          "test_subject_ids": [
+            "S3",
+            "S4",
+            "S7"
+          ],
+          "macro_f1": 0.9265636497424576,
+          "roc_auc": 0.9852101712506487
+        },
+        {
+          "fold": 4,
+          "train_subjects": 12,
+          "test_subjects": 3,
+          "test_subject_ids": [
+            "S11",
+            "S15",
+            "S16"
+          ],
+          "macro_f1": 0.8886562499999999,
+          "roc_auc": 0.9356597600872409
+        }
+      ],
+      "validation": "5-fold StratifiedGroupKFold by participant",
+      "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+      "artifact_size_bytes": 386661,
+      "inference_ms_per_sample": 0.039288300002226606,
+      "passed": true
+    }
+  },
+  "no_subject_overlap": true
+}

@@ -1,0 +1,46 @@
+{
+  "scene_id": "smart_classroom",
+  "version": "bbbd-eeg-eye-wrist-v3",
+  "source": {
+    "dataset": "Brain, Body, and Behavior Dataset (BBBD), experiment 2",
+    "url": "https://www.nature.com/articles/s41597-026-07215-1",
+    "zenodo_record": "19241964",
+    "license": "CC BY 4.0",
+    "participants": 31,
+    "conditions": {
+      "ses-01": "attentive",
+      "ses-02": "distracted counting"
+    },
+    "synchronized_modalities": [
+      "EEG",
+      "eye tracking",
+      "ECG-derived heart rate"
+    ],
+    "deployment_features_excluded": [
+      "pupil diameter",
+      "precise gaze point",
+      "HRV"
+    ]
+  },
+  "feature_names": [
+    "eeg_engagement_index",
+    "blink_freq",
+    "stability",
+    "hr_delta_baseline"
+  ],
+  "validation": {
+    "split": "5-fold StratifiedGroupKFold by participant",
+    "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+    "macro_f1": 0.6670787056704619,
+    "roc_auc": 0.715790984083667,
+    "ece": 0.026266381664559593,
+    "subjects": 29,
+    "samples": 4211,
+    "decision_threshold": null,
+    "no_subject_overlap": true
+  },
+  "limitations": [
+    "Public-dataset population, task, and device differ from the local demonstration hardware.",
+    "Output is a statistical association for research demonstration, not a causal, clinical, or safety conclusion."
+  ]
+}

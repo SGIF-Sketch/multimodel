@@ -1,0 +1,40 @@
+{
+  "scene_id": "rest_recovery",
+  "version": "wesad-wrist-v1",
+  "source": {
+    "dataset": "WESAD: Wearable Stress and Affect Detection",
+    "url": "https://ubi29.informatik.uni-siegen.de/usi/data_wesad.html",
+    "uci_doi": "10.24432/C57K5T",
+    "license": "Scientific, non-commercial use with attribution",
+    "participants": 15,
+    "device": "Empatica E4 wrist sensor",
+    "label_mapping": {
+      "1": "baseline",
+      "2": "stress",
+      "3": "amusement",
+      "4": "meditation"
+    }
+  },
+  "feature_names": [
+    "gsr_arousal_z",
+    "gsr_raw_std",
+    "gsr_slope_per_min",
+    "hr_delta_baseline",
+    "hr_median"
+  ],
+  "validation": {
+    "split": "5-fold StratifiedGroupKFold by participant",
+    "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+    "macro_f1": 0.8785607086583412,
+    "roc_auc": 0.9610930336603782,
+    "ece": 0.010463258407000731,
+    "subjects": 15,
+    "samples": 2529,
+    "decision_threshold": null,
+    "no_subject_overlap": true
+  },
+  "limitations": [
+    "Public-dataset population, task, and device differ from the local demonstration hardware.",
+    "Output is a statistical association for research demonstration, not a causal, clinical, or safety conclusion."
+  ]
+}

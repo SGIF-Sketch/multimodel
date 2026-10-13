@@ -1,0 +1,90 @@
+{
+  "datasets": [
+    {
+      "id": "mema",
+      "name": "MEMA: Multimodal Learning Analytics Dataset for Online Learning",
+      "task_head": "focus",
+      "labels": ["neutral", "relaxing", "concentrating"],
+      "recommended_use": "Pretrain a focus or engagement trend model for online learning scenes.",
+      "source_url": "https://github.com/XJTU-EEG/MEMA",
+      "paper_url": "https://arxiv.org/html/2411.09879v2",
+      "notes": "Use if raw or feature CSV exports are converted to MODEL_FEATURE_NAMES-compatible band powers."
+    },
+    {
+      "id": "stew",
+      "name": "STEW: Simultaneous Task EEG Workload Dataset",
+      "task_head": "workload",
+      "labels": ["low_workload", "moderate_workload", "high_workload"],
+      "recommended_use": "Pretrain cognitive workload estimation and validate workload-related EEG indices.",
+      "source_url": "https://www.fraunhofer.sg/content/dam/singapur/documents/Publications/STEW%20Simultaneous%20Task%20EEG%20Workload%20Data%20Set.pdf",
+      "alternate_url": "https://huggingface.co/datasets/monster-monash/STEW",
+      "notes": "Original study uses 14-channel Emotiv EEG at 128 Hz with subjective workload labels."
+    },
+    {
+      "id": "seed_vig",
+      "name": "SEED-VIG",
+      "task_head": "vigilance",
+      "labels": ["continuous_vigilance", "perclos"],
+      "recommended_use": "Pretrain fatigue and vigilance-drop features, especially theta/beta and alpha trends.",
+      "source_url": "https://bcmi.sjtu.edu.cn/home/seed/seed-vig.html",
+      "notes": "Official release includes EEG and PERCLOS-based vigilance labels; channel mismatch requires feature-level transfer."
+    },
+    {
+      "id": "eegmat",
+      "name": "EEG During Mental Arithmetic Tasks",
+      "task_head": "workload",
+      "labels": ["baseline", "mental_arithmetic"],
+      "recommended_use": "Pretrain rest-vs-cognitive-task separation before fine-tuning on classroom data.",
+      "source_url": "https://physionet.org/content/eegmat/1.0.0/",
+      "notes": "Good for weak supervision but not a direct attention-level label."
+    },
+    {
+      "id": "milimbeeg",
+      "name": "MILimbEEG: Upper and Lower Limb Motor/Motor-Imagery EEG",
+      "task_head": "openbci_device_domain",
+      "labels": ["baseline_or_rest", "motor_task", "motor_imagery_task"],
+      "recommended_use": "Validate OpenBCI Cyton+Daisy device-domain robustness and channel quality gates; use only for domain adaptation unless task labels are remapped carefully.",
+      "source_url": "https://data.mendeley.com/datasets/x8psbz3f6x/2",
+      "alternate_url": "https://github.com/Human-Machine-Interface/OpenBCI_Classification_Example",
+      "notes": "OpenBCI Cyton+Daisy, 16 channels, 125 Hz, dry electrodes. Labels are motor/motor-imagery tasks, not attention labels."
+    }
+  ],
+  "standardized_csv_contract": {
+    "required_label": "attention_level or concentration",
+    "required_eeg_features": [
+      "alpha0",
+      "beta0",
+      "gamma0",
+      "delta0",
+      "theta0",
+      "alpha1",
+      "beta1",
+      "gamma1",
+      "delta1",
+      "theta1",
+      "alpha2",
+      "beta2",
+      "gamma2",
+      "delta2",
+      "theta2",
+      "alpha3",
+      "beta3",
+      "gamma3",
+      "delta3",
+      "theta3"
+    ],
+    "optional_multimodal_features": [
+      "gsr",
+      "hr",
+      "spo2",
+      "blink_freq",
+      "stability",
+      "closed_ratio",
+      "eye_closed",
+      "gaze_x",
+      "gaze_y",
+      "stress_level",
+      "engagement"
+    ]
+  }
+}

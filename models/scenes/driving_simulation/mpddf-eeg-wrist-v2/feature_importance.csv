@@ -1,0 +1,15 @@
+feature,importance
+eeg_alpha_rel_mean,0.2105246547454844
+eeg_theta_alpha_ratio,0.1242729482146036
+eeg_delta_rel_mean,0.11841693694825856
+eeg_beta_alpha_ratio,0.08854064380106894
+hr_delta_baseline,0.07915174677557058
+eeg_beta_theta_ratio,0.07171911517427942
+eeg_gamma_rel_mean,0.07081687184551695
+eeg_theta_beta_ratio,0.06228930977348732
+eeg_fatigue_index,0.06228930977348732
+eeg_theta_rel_mean,0.04342481551209338
+hr_median,0.034876328707372575
+eeg_beta_rel_mean,0.028304024498599024
+eeg_engagement_index,0.002686647115088917
+eeg_focus_index,0.002686647115088917

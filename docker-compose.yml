@@ -1,0 +1,32 @@
+services:
+  multimodel:
+    build:
+      context: .
+    image: multimodel:latest
+    restart: unless-stopped
+    shm_size: "1gb"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8000"
+      MULTIMODEL_PROJECT_ROOT: "/app"
+      SERVER_SECRET_KEY: "${SERVER_SECRET_KEY:-multimodel-dev-secret}"
+      SOCKETIO_CORS_ORIGINS: "${SOCKETIO_CORS_ORIGINS:-*}"
+      SESSION_COOKIE_SECURE: "${SESSION_COOKIE_SECURE:-0}"
+      SECURITY_HEADERS_ENABLED: "1"
+      REGION_MAPPER_REQUEST: "fast_l2cs"
+      BACKEND_DEVICE_ENABLED: "0"
+      WRISTBAND_BACKEND_AUTO_START: "0"
+      REMOTE_EYE_MAX_FPS: "8"
+      GUNICORN_THREADS: "8"
+      GUNICORN_TIMEOUT: "300"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s

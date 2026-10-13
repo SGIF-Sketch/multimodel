@@ -1,0 +1,62 @@
+{
+  "scene_id": "driving_simulation",
+  "version": "mpddf-eeg-risk-v1",
+  "source": {
+    "dataset": "MPD-DF",
+    "url": "https://www.nature.com/articles/s41597-026-06634-4",
+    "figshare_doi": "10.6084/m9.figshare.28113164",
+    "license": "CC BY 4.0",
+    "participants": 50,
+    "channels": [
+      "Fp1",
+      "Fp2",
+      "TP9",
+      "TP10"
+    ],
+    "label_mapping": {
+      "low_risk": [
+        0,
+        1
+      ],
+      "elevated_risk": [
+        2,
+        3,
+        4
+      ],
+      "excluded": [
+        8,
+        9
+      ]
+    },
+    "three_class_candidate": "failed gate because severe-fatigue windows were sparse across subjects"
+  },
+  "feature_names": [
+    "eeg_delta_rel_mean",
+    "eeg_theta_rel_mean",
+    "eeg_alpha_rel_mean",
+    "eeg_beta_rel_mean",
+    "eeg_gamma_rel_mean",
+    "eeg_beta_alpha_ratio",
+    "eeg_beta_theta_ratio",
+    "eeg_theta_beta_ratio",
+    "eeg_theta_alpha_ratio",
+    "eeg_engagement_index",
+    "eeg_focus_index",
+    "eeg_fatigue_index"
+  ],
+  "validation": {
+    "split": "5-fold StratifiedGroupKFold by participant",
+    "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+    "macro_f1": 0.6589798097389508,
+    "roc_auc": 0.8239381550575505,
+    "ece": 0.009501129267344982,
+    "subjects": 50,
+    "samples": 35785,
+    "decision_threshold": 0.8099999999999999,
+    "no_subject_overlap": true
+  },
+  "limitations": [
+    "Public-dataset population, task, and device differ from the local demonstration hardware.",
+    "Output is a statistical association for research demonstration, not a causal, clinical, or safety conclusion."
+  ]
+}

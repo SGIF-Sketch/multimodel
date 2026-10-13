@@ -1,0 +1,16 @@
+[
+  "eeg_delta_rel_mean",
+  "eeg_theta_rel_mean",
+  "eeg_alpha_rel_mean",
+  "eeg_beta_rel_mean",
+  "eeg_gamma_rel_mean",
+  "eeg_beta_alpha_ratio",
+  "eeg_beta_theta_ratio",
+  "eeg_theta_beta_ratio",
+  "eeg_theta_alpha_ratio",
+  "eeg_engagement_index",
+  "eeg_focus_index",
+  "eeg_fatigue_index",
+  "hr_median",
+  "hr_delta_baseline"
+]

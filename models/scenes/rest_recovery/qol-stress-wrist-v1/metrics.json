@@ -1,0 +1,443 @@
+{
+  "scene_id": "rest_recovery",
+  "variant_id": "wrist_qol_stress",
+  "window_seconds": 30,
+  "stride_seconds_training": 15,
+  "class_score_map": {
+    "stress": 0.0,
+    "relaxed": 100.0
+  },
+  "source": {
+    "dataset": "QoL_Stress: A Multimodal Dataset of Physiological and Self-Reported Stress Responses",
+    "version": "1.0.0",
+    "url": "https://zenodo.org/records/20757481",
+    "doi": "10.5281/zenodo.20757481",
+    "license": "CC BY 4.0",
+    "participants": 60,
+    "source_task": "guided relaxation followed by Stroop and Geometry Dash stress induction",
+    "personal_baseline": "first 60 seconds of participant relaxation phase; median and IQR",
+    "target_gap": "phase order was fixed and heart rate is phase-level; this validates relaxation-versus-stress association, not post-stress recovery speed"
+  },
+  "label_semantics": "guided relaxation=relaxed; cognitive/game stress phase=stress; the output is a relaxation-state model index, not a recovery diagnosis",
+  "status": "passed",
+  "selected_model": "hist_gradient_boosting",
+  "feature_names": [
+    "gsr_arousal_z",
+    "hr_delta_baseline",
+    "hr_median"
+  ],
+  "gate": {
+    "macro_f1": 0.65,
+    "roc_auc": 0.7,
+    "ece": 0.1,
+    "majority_margin": 0.0
+  },
+  "candidates": {
+    "logistic_regression": {
+      "macro_f1": 0.5627875165410292,
+      "roc_auc": 0.4968157333632589,
+      "ece": 0.08696809025313085,
+      "majority_macro_f1": 0.3341645885286783,
+      "subjects": 60,
+      "samples": 1068,
+      "classes": [
+        "relaxed",
+        "stress"
+      ],
+      "class_counts": {
+        "relaxed": 536,
+        "stress": 532
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "train_subjects": 48,
+          "test_subjects": 12,
+          "test_subject_ids": [
+            "06c274b06c4badedf4a5710f3af21a338af00c3ac3e6e194be517ee7d28b68c4",
+            "160146850768697cf9984655ffa2f956f10a1e41b1c7f2d04e2f0c54db409811",
+            "29fd79d7bc4d13bd25b1e506705cdd8435f803b2679b1c4d708b4f3d1fb0779e",
+            "341bdcf45e07dc76dd130f4e4717f4e18a8f730e48ead6fbfcfd61d92d8a6b74",
+            "52a653e69dbd7009c1961378012478d73ffec5478581ab7b9bb83f114392ba4f",
+            "5ec31ef967e738a8340a03792c4e2fea2f2435c800ac55f2e84fc703d69158d7",
+            "681d14e7c42936e4697b208db3a796a722d6c6b3a5cdc9395fff02719acddf1e",
+            "7798492fccc51a99017f6953404b5fc176f23cde8ece3c9f09093d5b8ca9e43c",
+            "abba3cd9e5966f568eedae344e314d68cfe2ee48cced43917856eb5e8fb99197",
+            "c5aafe0dcea9f474d9284c2c0824251b18e2fce7cc072b62d49cd6b0ba61ffdc",
+            "d6494e329dee1b8d92eddda561093f3fa60180efc7bf14c8de13455a33704251",
+            "e93c08fd235f7220bb6234200a42904a0d509934627fa9f280ccbef188adec16"
+          ],
+          "macro_f1": 0.5723768487248165,
+          "roc_auc": 0.4921982167352537,
+          "decision_threshold": 0.49999999999999994
+        },
+        {
+          "fold": 1,
+          "train_subjects": 48,
+          "test_subjects": 12,
+          "test_subject_ids": [
+            "036e6da345803c97c92d64a489ecdfefd93adb7cd9474322e3fdc455164372da",
+            "14bdb864e416460c7a92da08570929fe3d80a8688c803830205ca95f71620756",
+            "2bb7ce262b20a75c744763af2a0797d182f889a0ddf27e7ba058e38686c979a3",
+            "48738d1995282fa8e0d4fd93e41fb02c4684a7101421556dcb1da871756891d3",
+            "5bec537fe46155d4ce63833745e4860355cd2ff09c4807b4b85848a87bf9be20",
+            "66d6f554b6a9b83069f4adfcb1ad429767d506b0dd8c7a571398b9af6b600a54",
+            "734058875e3273131b449bad0f179fe0847da89909a1bb4db6da139e443c8d39",
+            "9201db5ed7b36dfdfdf7d7142c2d13be0370b1c19bcd29b45d6b0f2449151458",
+            "a6e2e7b641c14aa9d3e4b6ef3d8973310b6a9e8728d1288c34b6188dc1b9245e",
+            "c3a3a78ddca532f2b7f51653986b3d33d44b5de3768e90bc555f311c5297d69f",
+            "d5265da4ffb86d8e30d786e3638f33b499ed835ac94444966f70f56b375bb480",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          "macro_f1": 0.5314762009212546,
+          "roc_auc": 0.37157064471879286,
+          "decision_threshold": 0.49999999999999994
+        },
+        {
+          "fold": 2,
+          "train_subjects": 48,
+          "test_subjects": 12,
+          "test_subject_ids": [
+            "09223ce6fe3b28d121bf18df0e4e8f09622209678abf7b706bc780646dbf2d53",
+            "17fc54dbc1172a9c00cc8a931412bc0b65dc3b51507cbbf5c87db086c8f925c3",
+            "4043f6896c61e2cb95fd0d2bf4366ebcacddc6dcb307fde7cd9cb102e0a39723",
+            "557c7b7cab1f8bbca36bb5c286268c69ac55e322e7c6976402f4a0b4d9877d41",
+            "600d2690306308866676b4229d51e04857876021705362bf3b26b08a1f78f9cb",
+            "6822fd3a1e18245384554aa6d3d608db6d70a71ca0dfe7bd9bd65a89646eb829",
+            "8ebfd1135084509eec335e6066285e85d9b0fd4879fb531f46a12907ed93ac1d",
+            "b4a872b95a2bd5a27cb8d56af5110d8f89ca87c269be4114bd264328480502e3",
+            "c5ca0bbfe09438d798ffab0776ee006cccc4d635aab44a046941fe0bd3aa18eb",
+            "de5e2d680abaf4b3b55e2e7323836eb55e08829ab4f8081f08df716fd7b92ff2",
+            "ef6f580a11d00b211e650fa950261d7cde308adbe65f2fd70773665de698882c",
+            "f451d4649a36bc0882a3ad1b60aaa612c7f955d53d57f95e8109d8a1c75acdcf"
+          ],
+          "macro_f1": 0.48055821881325234,
+          "roc_auc": 0.5742521367521367,
+          "decision_threshold": 0.49999999999999994
+        },
+        {
+          "fold": 3,
+          "train_subjects": 48,
+          "test_subjects": 12,
+          "test_subject_ids": [
+            "0e1d276d538d521abc42245a3920f6282c3279e0337caf7d3435fa0c424db705",
+            "23d08053659320558c3ceb47cd928d8ef2d07a4cc0eeb29a9bca991dc844c886",
+            "43a120b588e30e5fec1df543efaf0307b3832a49e6718ec9808ef906b8d6f200",
+            "55f517cccd439bac3edd02555a67c2ac674a49f2da9faa5ecc389f0f98953866",
+            "654ef5e30fadc746f9d6c59e2ab91fae0c13f8d63956cddb4b84512099ea0c73",
+            "6a2da8fe650df590f6b961fb0dcd1e2d67001a9824cc7aef876568588460abd1",
+            "9ca4e67cd70b1264c017190a77aa956c164a776528bf709fe5f764846ab1d987",
+            "b49959dd72effce840e56cd1119c59469035afa3c4f31990af59c076a55577fc",
+            "b8803500e2b6bbbfc4e380b64849fd87bdd491f467cb8de9b6c89aca58340036",
+            "cb25c26ba26de93fefda182bf7d048fcd5ab271a3baa886d2dff4158a1ed1e77",
+            "df8972e72513185bb240cca0dd6b2e8ca18c5550ddc6cfb417e8acf533f6cc92",
+            "f9273aee01ee432d04ed2f4f65d247c947e9111a06c563f387408d50260db59e"
+          ],
+          "macro_f1": 0.6041353383458646,
+          "roc_auc": 0.5161179698216736,
+          "decision_threshold": 0.49999999999999994
+        },
+        {
+          "fold": 4,
+          "train_subjects": 48,
+          "test_subjects": 12,
+          "test_subject_ids": [
+            "0f53170a435a716c32ea8392d549ba057b4e29c50bb12f01eb9f99f643134f7c",
+            "2960b8f13ac80ba4ffa26db46c8eb9e940b8ca84f26c967af8b3adc60b02b4a2",
+            "441da9c4eb67d76dfaec4235a03f0710cbde8c5c9f3ac33990cde6c4ecb9dd04",
+            "5602f7d9aaf603dd2eba30c752bd21168d5fc5053726a5559140436867c0dd5b",
+            "6683f97240e6fd3620594043bee323169ed91d789c7e996e78dd3b461e90c1c4",
+            "6b5a4a99698d0b87827a2fe7800dcb0693aafee9e53ca49ce72b8c6dda0c8fb1",
+            "a4a3310e05d5ca7223088d5bb28bb746a3a5f598c21210fcc5ccf3724b980d58",
+            "b8bfd374386b0793f2abb9d233a5385e336bc9ada86ebd540b471ade6d768f34",
+            "c82e14035db67a9eca38d0aaa429de8213643c7f06e7f65dc062c84dff131532",
+            "d18ade5e57be73e899df0c99dbd4c0c7cb4b583425e50f7ec6e4015f63954bc4",
+            "e027744a9dec5dbaef8c7649854515f5790d3be8063bbcb37ff1ee858ba57381",
+            "fe905804d67e31e0445dd92e538c2c9f4afe8b2f632dfa14967c664c41b20323"
+          ],
+          "macro_f1": 0.6155885897950985,
+          "roc_auc": 0.4926851851851852,
+          "decision_threshold": 0.5099999999999999
+        }
+      ],
+      "validation": "5-fold StratifiedGroupKFold by participant",
+      "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+      "decision_threshold": 0.49999999999999994,
+      "threshold_selection": "nested inner StratifiedGroupKFold by participant; median outer-fold threshold",
+      "artifact_size_bytes": 27940,
+      "inference_ms_per_sample": 0.01484860002528876,
+      "passed": false
+    },
+    "extra_trees": {
+      "macro_f1": 0.9089518067524158,
+      "roc_auc": 0.9588535237347101,
+      "ece": 0.02206113529483392,
+      "majority_macro_f1": 0.3341645885286783,
+      "subjects": 60,
+      "samples": 1068,
+      "classes": [
+        "relaxed",
+        "stress"
+      ],
+      "class_counts": {
+        "relaxed": 536,
+        "stress": 532
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "train_subjects": 48,
+          "test_subjects": 12,
+          "test_subject_ids": [
+            "06c274b06c4badedf4a5710f3af21a338af00c3ac3e6e194be517ee7d28b68c4",
+            "160146850768697cf9984655ffa2f956f10a1e41b1c7f2d04e2f0c54db409811",
+            "29fd79d7bc4d13bd25b1e506705cdd8435f803b2679b1c4d708b4f3d1fb0779e",
+            "341bdcf45e07dc76dd130f4e4717f4e18a8f730e48ead6fbfcfd61d92d8a6b74",
+            "52a653e69dbd7009c1961378012478d73ffec5478581ab7b9bb83f114392ba4f",
+            "5ec31ef967e738a8340a03792c4e2fea2f2435c800ac55f2e84fc703d69158d7",
+            "681d14e7c42936e4697b208db3a796a722d6c6b3a5cdc9395fff02719acddf1e",
+            "7798492fccc51a99017f6953404b5fc176f23cde8ece3c9f09093d5b8ca9e43c",
+            "abba3cd9e5966f568eedae344e314d68cfe2ee48cced43917856eb5e8fb99197",
+            "c5aafe0dcea9f474d9284c2c0824251b18e2fce7cc072b62d49cd6b0ba61ffdc",
+            "d6494e329dee1b8d92eddda561093f3fa60180efc7bf14c8de13455a33704251",
+            "e93c08fd235f7220bb6234200a42904a0d509934627fa9f280ccbef188adec16"
+          ],
+          "macro_f1": 0.94442538593482,
+          "roc_auc": 0.9939128943758573,
+          "decision_threshold": 0.7999999999999999
+        },
+        {
+          "fold": 1,
+          "train_subjects": 48,
+          "test_subjects": 12,
+          "test_subject_ids": [
+            "036e6da345803c97c92d64a489ecdfefd93adb7cd9474322e3fdc455164372da",
+            "14bdb864e416460c7a92da08570929fe3d80a8688c803830205ca95f71620756",
+            "2bb7ce262b20a75c744763af2a0797d182f889a0ddf27e7ba058e38686c979a3",
+            "48738d1995282fa8e0d4fd93e41fb02c4684a7101421556dcb1da871756891d3",
+            "5bec537fe46155d4ce63833745e4860355cd2ff09c4807b4b85848a87bf9be20",
+            "66d6f554b6a9b83069f4adfcb1ad429767d506b0dd8c7a571398b9af6b600a54",
+            "734058875e3273131b449bad0f179fe0847da89909a1bb4db6da139e443c8d39",
+            "9201db5ed7b36dfdfdf7d7142c2d13be0370b1c19bcd29b45d6b0f2449151458",
+            "a6e2e7b641c14aa9d3e4b6ef3d8973310b6a9e8728d1288c34b6188dc1b9245e",
+            "c3a3a78ddca532f2b7f51653986b3d33d44b5de3768e90bc555f311c5297d69f",
+            "d5265da4ffb86d8e30d786e3638f33b499ed835ac94444966f70f56b375bb480",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          "macro_f1": 0.9073994684043556,
+          "roc_auc": 0.945730452674897,
+          "decision_threshold": 0.26999999999999996
+        },
+        {
+          "fold": 2,
+          "train_subjects": 48,
+          "test_subjects": 12,
+          "test_subject_ids": [
+            "09223ce6fe3b28d121bf18df0e4e8f09622209678abf7b706bc780646dbf2d53",
+            "17fc54dbc1172a9c00cc8a931412bc0b65dc3b51507cbbf5c87db086c8f925c3",
+            "4043f6896c61e2cb95fd0d2bf4366ebcacddc6dcb307fde7cd9cb102e0a39723",
+            "557c7b7cab1f8bbca36bb5c286268c69ac55e322e7c6976402f4a0b4d9877d41",
+            "600d2690306308866676b4229d51e04857876021705362bf3b26b08a1f78f9cb",
+            "6822fd3a1e18245384554aa6d3d608db6d70a71ca0dfe7bd9bd65a89646eb829",
+            "8ebfd1135084509eec335e6066285e85d9b0fd4879fb531f46a12907ed93ac1d",
+            "b4a872b95a2bd5a27cb8d56af5110d8f89ca87c269be4114bd264328480502e3",
+            "c5ca0bbfe09438d798ffab0776ee006cccc4d635aab44a046941fe0bd3aa18eb",
+            "de5e2d680abaf4b3b55e2e7323836eb55e08829ab4f8081f08df716fd7b92ff2",
+            "ef6f580a11d00b211e650fa950261d7cde308adbe65f2fd70773665de698882c",
+            "f451d4649a36bc0882a3ad1b60aaa612c7f955d53d57f95e8109d8a1c75acdcf"
+          ],
+          "macro_f1": 0.8175724637681159,
+          "roc_auc": 0.9488069800569802,
+          "decision_threshold": 0.59
+        },
+        {
+          "fold": 3,
+          "train_subjects": 48,
+          "test_subjects": 12,
+          "test_subject_ids": [
+            "0e1d276d538d521abc42245a3920f6282c3279e0337caf7d3435fa0c424db705",
+            "23d08053659320558c3ceb47cd928d8ef2d07a4cc0eeb29a9bca991dc844c886",
+            "43a120b588e30e5fec1df543efaf0307b3832a49e6718ec9808ef906b8d6f200",
+            "55f517cccd439bac3edd02555a67c2ac674a49f2da9faa5ecc389f0f98953866",
+            "654ef5e30fadc746f9d6c59e2ab91fae0c13f8d63956cddb4b84512099ea0c73",
+            "6a2da8fe650df590f6b961fb0dcd1e2d67001a9824cc7aef876568588460abd1",
+            "9ca4e67cd70b1264c017190a77aa956c164a776528bf709fe5f764846ab1d987",
+            "b49959dd72effce840e56cd1119c59469035afa3c4f31990af59c076a55577fc",
+            "b8803500e2b6bbbfc4e380b64849fd87bdd491f467cb8de9b6c89aca58340036",
+            "cb25c26ba26de93fefda182bf7d048fcd5ab271a3baa886d2dff4158a1ed1e77",
+            "df8972e72513185bb240cca0dd6b2e8ca18c5550ddc6cfb417e8acf533f6cc92",
+            "f9273aee01ee432d04ed2f4f65d247c947e9111a06c563f387408d50260db59e"
+          ],
+          "macro_f1": 0.920914905989533,
+          "roc_auc": 0.9968278463648835,
+          "decision_threshold": 0.42999999999999994
+        },
+        {
+          "fold": 4,
+          "train_subjects": 48,
+          "test_subjects": 12,
+          "test_subject_ids": [
+            "0f53170a435a716c32ea8392d549ba057b4e29c50bb12f01eb9f99f643134f7c",
+            "2960b8f13ac80ba4ffa26db46c8eb9e940b8ca84f26c967af8b3adc60b02b4a2",
+            "441da9c4eb67d76dfaec4235a03f0710cbde8c5c9f3ac33990cde6c4ecb9dd04",
+            "5602f7d9aaf603dd2eba30c752bd21168d5fc5053726a5559140436867c0dd5b",
+            "6683f97240e6fd3620594043bee323169ed91d789c7e996e78dd3b461e90c1c4",
+            "6b5a4a99698d0b87827a2fe7800dcb0693aafee9e53ca49ce72b8c6dda0c8fb1",
+            "a4a3310e05d5ca7223088d5bb28bb746a3a5f598c21210fcc5ccf3724b980d58",
+            "b8bfd374386b0793f2abb9d233a5385e336bc9ada86ebd540b471ade6d768f34",
+            "c82e14035db67a9eca38d0aaa429de8213643c7f06e7f65dc062c84dff131532",
+            "d18ade5e57be73e899df0c99dbd4c0c7cb4b583425e50f7ec6e4015f63954bc4",
+            "e027744a9dec5dbaef8c7649854515f5790d3be8063bbcb37ff1ee858ba57381",
+            "fe905804d67e31e0445dd92e538c2c9f4afe8b2f632dfa14967c664c41b20323"
+          ],
+          "macro_f1": 0.9516369047619048,
+          "roc_auc": 0.9311111111111111,
+          "decision_threshold": 0.6
+        }
+      ],
+      "validation": "5-fold StratifiedGroupKFold by participant",
+      "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+      "decision_threshold": 0.59,
+      "threshold_selection": "nested inner StratifiedGroupKFold by participant; median outer-fold threshold",
+      "artifact_size_bytes": 2306669,
+      "inference_ms_per_sample": 0.47759795002639294,
+      "passed": true
+    },
+    "hist_gradient_boosting": {
+      "macro_f1": 0.9408868033768427,
+      "roc_auc": 0.9582170210975199,
+      "ece": 0.0165625386725284,
+      "majority_macro_f1": 0.3341645885286783,
+      "subjects": 60,
+      "samples": 1068,
+      "classes": [
+        "relaxed",
+        "stress"
+      ],
+      "class_counts": {
+        "relaxed": 536,
+        "stress": 532
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "train_subjects": 48,
+          "test_subjects": 12,
+          "test_subject_ids": [
+            "06c274b06c4badedf4a5710f3af21a338af00c3ac3e6e194be517ee7d28b68c4",
+            "160146850768697cf9984655ffa2f956f10a1e41b1c7f2d04e2f0c54db409811",
+            "29fd79d7bc4d13bd25b1e506705cdd8435f803b2679b1c4d708b4f3d1fb0779e",
+            "341bdcf45e07dc76dd130f4e4717f4e18a8f730e48ead6fbfcfd61d92d8a6b74",
+            "52a653e69dbd7009c1961378012478d73ffec5478581ab7b9bb83f114392ba4f",
+            "5ec31ef967e738a8340a03792c4e2fea2f2435c800ac55f2e84fc703d69158d7",
+            "681d14e7c42936e4697b208db3a796a722d6c6b3a5cdc9395fff02719acddf1e",
+            "7798492fccc51a99017f6953404b5fc176f23cde8ece3c9f09093d5b8ca9e43c",
+            "abba3cd9e5966f568eedae344e314d68cfe2ee48cced43917856eb5e8fb99197",
+            "c5aafe0dcea9f474d9284c2c0824251b18e2fce7cc072b62d49cd6b0ba61ffdc",
+            "d6494e329dee1b8d92eddda561093f3fa60180efc7bf14c8de13455a33704251",
+            "e93c08fd235f7220bb6234200a42904a0d509934627fa9f280ccbef188adec16"
+          ],
+          "macro_f1": 0.9582608695652174,
+          "roc_auc": 0.9976851851851852,
+          "decision_threshold": 0.7599999999999999
+        },
+        {
+          "fold": 1,
+          "train_subjects": 48,
+          "test_subjects": 12,
+          "test_subject_ids": [
+            "036e6da345803c97c92d64a489ecdfefd93adb7cd9474322e3fdc455164372da",
+            "14bdb864e416460c7a92da08570929fe3d80a8688c803830205ca95f71620756",
+            "2bb7ce262b20a75c744763af2a0797d182f889a0ddf27e7ba058e38686c979a3",
+            "48738d1995282fa8e0d4fd93e41fb02c4684a7101421556dcb1da871756891d3",
+            "5bec537fe46155d4ce63833745e4860355cd2ff09c4807b4b85848a87bf9be20",
+            "66d6f554b6a9b83069f4adfcb1ad429767d506b0dd8c7a571398b9af6b600a54",
+            "734058875e3273131b449bad0f179fe0847da89909a1bb4db6da139e443c8d39",
+            "9201db5ed7b36dfdfdf7d7142c2d13be0370b1c19bcd29b45d6b0f2449151458",
+            "a6e2e7b641c14aa9d3e4b6ef3d8973310b6a9e8728d1288c34b6188dc1b9245e",
+            "c3a3a78ddca532f2b7f51653986b3d33d44b5de3768e90bc555f311c5297d69f",
+            "d5265da4ffb86d8e30d786e3638f33b499ed835ac94444966f70f56b375bb480",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          "macro_f1": 0.9582608695652174,
+          "roc_auc": 0.9453017832647461,
+          "decision_threshold": 0.8699999999999999
+        },
+        {
+          "fold": 2,
+          "train_subjects": 48,
+          "test_subjects": 12,
+          "test_subject_ids": [
+            "09223ce6fe3b28d121bf18df0e4e8f09622209678abf7b706bc780646dbf2d53",
+            "17fc54dbc1172a9c00cc8a931412bc0b65dc3b51507cbbf5c87db086c8f925c3",
+            "4043f6896c61e2cb95fd0d2bf4366ebcacddc6dcb307fde7cd9cb102e0a39723",
+            "557c7b7cab1f8bbca36bb5c286268c69ac55e322e7c6976402f4a0b4d9877d41",
+            "600d2690306308866676b4229d51e04857876021705362bf3b26b08a1f78f9cb",
+            "6822fd3a1e18245384554aa6d3d608db6d70a71ca0dfe7bd9bd65a89646eb829",
+            "8ebfd1135084509eec335e6066285e85d9b0fd4879fb531f46a12907ed93ac1d",
+            "b4a872b95a2bd5a27cb8d56af5110d8f89ca87c269be4114bd264328480502e3",
+            "c5ca0bbfe09438d798ffab0776ee006cccc4d635aab44a046941fe0bd3aa18eb",
+            "de5e2d680abaf4b3b55e2e7323836eb55e08829ab4f8081f08df716fd7b92ff2",
+            "ef6f580a11d00b211e650fa950261d7cde308adbe65f2fd70773665de698882c",
+            "f451d4649a36bc0882a3ad1b60aaa612c7f955d53d57f95e8109d8a1c75acdcf"
+          ],
+          "macro_f1": 0.914722445695897,
+          "roc_auc": 0.9467147435897436,
+          "decision_threshold": 0.7999999999999999
+        },
+        {
+          "fold": 3,
+          "train_subjects": 48,
+          "test_subjects": 12,
+          "test_subject_ids": [
+            "0e1d276d538d521abc42245a3920f6282c3279e0337caf7d3435fa0c424db705",
+            "23d08053659320558c3ceb47cd928d8ef2d07a4cc0eeb29a9bca991dc844c886",
+            "43a120b588e30e5fec1df543efaf0307b3832a49e6718ec9808ef906b8d6f200",
+            "55f517cccd439bac3edd02555a67c2ac674a49f2da9faa5ecc389f0f98953866",
+            "654ef5e30fadc746f9d6c59e2ab91fae0c13f8d63956cddb4b84512099ea0c73",
+            "6a2da8fe650df590f6b961fb0dcd1e2d67001a9824cc7aef876568588460abd1",
+            "9ca4e67cd70b1264c017190a77aa956c164a776528bf709fe5f764846ab1d987",
+            "b49959dd72effce840e56cd1119c59469035afa3c4f31990af59c076a55577fc",
+            "b8803500e2b6bbbfc4e380b64849fd87bdd491f467cb8de9b6c89aca58340036",
+            "cb25c26ba26de93fefda182bf7d048fcd5ab271a3baa886d2dff4158a1ed1e77",
+            "df8972e72513185bb240cca0dd6b2e8ca18c5550ddc6cfb417e8acf533f6cc92",
+            "f9273aee01ee432d04ed2f4f65d247c947e9111a06c563f387408d50260db59e"
+          ],
+          "macro_f1": 0.916083916083916,
+          "roc_auc": 0.9561042524005487,
+          "decision_threshold": 0.8099999999999999
+        },
+        {
+          "fold": 4,
+          "train_subjects": 48,
+          "test_subjects": 12,
+          "test_subject_ids": [
+            "0f53170a435a716c32ea8392d549ba057b4e29c50bb12f01eb9f99f643134f7c",
+            "2960b8f13ac80ba4ffa26db46c8eb9e940b8ca84f26c967af8b3adc60b02b4a2",
+            "441da9c4eb67d76dfaec4235a03f0710cbde8c5c9f3ac33990cde6c4ecb9dd04",
+            "5602f7d9aaf603dd2eba30c752bd21168d5fc5053726a5559140436867c0dd5b",
+            "6683f97240e6fd3620594043bee323169ed91d789c7e996e78dd3b461e90c1c4",
+            "6b5a4a99698d0b87827a2fe7800dcb0693aafee9e53ca49ce72b8c6dda0c8fb1",
+            "a4a3310e05d5ca7223088d5bb28bb746a3a5f598c21210fcc5ccf3724b980d58",
+            "b8bfd374386b0793f2abb9d233a5385e336bc9ada86ebd540b471ade6d768f34",
+            "c82e14035db67a9eca38d0aaa429de8213643c7f06e7f65dc062c84dff131532",
+            "d18ade5e57be73e899df0c99dbd4c0c7cb4b583425e50f7ec6e4015f63954bc4",
+            "e027744a9dec5dbaef8c7649854515f5790d3be8063bbcb37ff1ee858ba57381",
+            "fe905804d67e31e0445dd92e538c2c9f4afe8b2f632dfa14967c664c41b20323"
+          ],
+          "macro_f1": 0.9564397905759162,
+          "roc_auc": 0.9912037037037037,
+          "decision_threshold": 0.83
+        }
+      ],
+      "validation": "5-fold StratifiedGroupKFold by participant",
+      "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+      "decision_threshold": 0.8099999999999999,
+      "threshold_selection": "nested inner StratifiedGroupKFold by participant; median outer-fold threshold",
+      "artifact_size_bytes": 316013,
+      "inference_ms_per_sample": 0.040735049988143146,
+      "passed": true
+    }
+  },
+  "no_subject_overlap": true
+}

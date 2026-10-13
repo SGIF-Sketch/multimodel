@@ -1,0 +1,61 @@
+{
+  "scene_id": "rest_recovery",
+  "version": "dryad-eeg-v1",
+  "source": {
+    "dataset": "ECG and EEG stress features (Dryad)",
+    "doi": "10.5061/dryad.kd51c5bbf",
+    "url": "https://datadryad.org/dataset/doi:10.5061/dryad.kd51c5bbf",
+    "license": "CC0 1.0",
+    "participants": 40,
+    "conditions": {
+      "EO": "eyes-open rest",
+      "AC1": "low-stress arithmetic",
+      "AC2": "high-stress arithmetic"
+    },
+    "synchronized_modalities": [
+      "EEG band power",
+      "ECG-derived mean heart rate"
+    ],
+    "deployment_mapping": {
+      "EEG electrodes": "Fp1, Fp2, P3, P4 aggregate mapped to live four-channel aggregate",
+      "ECG mean HR": "wrist window median HR"
+    },
+    "deployment_features_excluded": [
+      "HRV",
+      "gender",
+      "ECG frequency-domain features"
+    ],
+    "known_domain_gap": "source gamma is 30-60 Hz and source HR is phase mean; live gamma is capped at 45/50 Hz and HR is a window median"
+  },
+  "feature_names": [
+    "eeg_delta_rel_mean",
+    "eeg_theta_rel_mean",
+    "eeg_alpha_rel_mean",
+    "eeg_beta_rel_mean",
+    "eeg_gamma_rel_mean",
+    "eeg_beta_alpha_ratio",
+    "eeg_beta_theta_ratio",
+    "eeg_theta_beta_ratio",
+    "eeg_theta_alpha_ratio",
+    "eeg_engagement_index",
+    "eeg_focus_index",
+    "eeg_fatigue_index"
+  ],
+  "validation": {
+    "split": "5-fold StratifiedGroupKFold by participant",
+    "calibration": "sigmoid; inner StratifiedGroupKFold by participant",
+    "macro_f1": 0.7537619699042408,
+    "roc_auc": 0.84921875,
+    "ece": 0.09701297364653139,
+    "subjects": 40,
+    "samples": 120,
+    "decision_threshold": null,
+    "no_subject_overlap": true
+  },
+  "limitations": [
+    "Public-dataset population, task, and device differ from the local demonstration hardware.",
+    "Output is a statistical association for research demonstration, not a causal, clinical, or safety conclusion.",
+    "source gamma is 30-60 Hz and source HR is phase mean; live gamma is capped at 45/50 Hz and HR is a window median",
+    "EO=stable readiness; AC1/AC2=insufficient recovery readiness. This is not a longitudinal recovery-stage label."
+  ]
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自定义训练与预测 · Multimodel</title>
+  <script>(() => { let theme = 'dark'; try { theme = localStorage.getItem('multimodel_ui_theme') || 'dark'; } catch (_) {} document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark'; })();</script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='workbench.css') }}">
+  <script defer src="{{ url_for('static', filename='workbench.js') }}"></script>
+</head>
+<body>
+  <div class="workbench-shell">
+    <header class="page-header">
+      <div><a class="brand" href="/">MULTIMODEL <span>机器学习工作台</span></a><h1>用自己的数据，训练自己的模型</h1><p class="subtitle">上传特征表，选择多个算法训练，然后任选一个成功训练的模型进行预测。</p></div>
+      <nav aria-label="页面导航"><a class="button secondary" href="/">返回四场景分析</a><button id="theme-toggle" class="button secondary" type="button">切换主题</button></nav>
+    </header>
+    <div id="global-notice" class="notice" role="status" hidden></div>
+    <div class="flow-strip"><span><b>01</b> 上传与配置</span><span aria-hidden="true">→</span><span><b>02</b> 训练与评估</span><span aria-hidden="true">→</span><span><b>03</b> 任选模型预测</span></div>
+
+    <section class="card" aria-labelledby="data-heading">
+      <div class="section-heading"><span class="step-number">01</span><div><h2 id="data-heading">上传数据，定义要预测的内容</h2><p>每行是一个样本。输入字段是模型读取的信息；目标字段是你希望模型学会预测的答案。</p></div></div>
+      <div class="upload-row"><label class="file-picker"><span>选择 CSV / Excel 文件</span><input id="dataset-file" type="file" accept=".csv,.xlsx"></label><button id="upload-button" class="button primary" type="button">读取数据</button><a id="download-example" class="text-link" href="#">下载示例 CSV</a></div>
+      <p id="upload-help" class="hint">支持 .csv 与 .xlsx；上传的是已经整理好的特征表。</p>
+      <div id="dataset-empty" class="empty-state">先选择一份数据，我们会展示预览和字段检查结果。</div>
+      <div id="dataset-content" hidden>
+        <div id="dataset-summary" class="summary-chips"></div>
+        <details class="data-preview" open><summary>数据预览 <span class="hint">仅展示部分记录</span></summary><div id="preview-table" class="table-scroll"></div></details>
+        <div class="config-grid">
+          <label class="field">任务类型<select id="task-select"><option value="classification">分类：预测类别，如投入 / 分散</option><option value="regression">回归：预测数值，如分数 / 负荷</option></select></label>
+          <label class="field">预测目标<select id="target-select"><option value="">请选择目标字段</option></select><span class="hint">需要已有真实答案的列，不能同时作为输入。</span></label>
+          <label class="field">数据划分<select id="split-select"><option value="random">随机划分</option><option value="group">按人 / 设备分组划分</option><option value="time">按时间划分</option></select><span class="hint" id="split-help">适合相互独立的样本。</span></label>
+          <label id="split-column-field" class="field" hidden>分组 / 时间字段<select id="split-column"><option value="">请选择字段</option></select><span class="hint">此列用于划分，不进入模型。</span></label>
+          <label class="field">测试集比例<select id="test-size"><option value="0.2">20% 测试 / 80% 训练</option><option value="0.25">25% 测试 / 75% 训练</option><option value="0.3">30% 测试 / 70% 训练</option></select></label>
+          <label class="field">随机种子<input id="seed-input" type="number" value="42" min="0" max="2147483647"><span class="hint">相同配置和种子便于重复比较。</span></label>
+        </div>
+        <div class="field-heading"><h3>输入字段 <span id="feature-count" class="count-label"></span></h3><div><button id="select-features" class="small-button" type="button">全选可用字段</button><button id="clear-features" class="small-button" type="button">清空</button></div></div>
+        <p class="hint">不要勾选预测目标、样本编号或会暴露答案的字段。按人分组时，受试者编号仅用于划分。</p>
+        <div id="feature-list" class="feature-grid"></div>
+        <label class="checkbox-line"><input id="deduplicate" type="checkbox" checked>训练前移除完全重复的记录</label>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="train-heading">
+      <div class="section-heading"><span class="step-number">02</span><div><h2 id="train-heading">选择多个算法，分别训练与测试</h2><p>成功的模型都会保留。某个算法失败，也不会影响其他模型进行预测。</p></div></div>
+      <div id="algorithm-list" class="algorithm-grid"><p class="hint">正在加载可用算法…</p></div>
+      <details class="advanced"><summary>基础训练参数</summary><div class="config-grid"><label class="field">树模型的树数量<input id="n-estimators" type="number" min="10" max="200" value="100" required></label><label class="field">树最大深度<input id="max-depth" type="number" min="1" max="20" value="5" required></label><label class="field">KNN 邻居数量<input id="neighbors" type="number" min="1" max="200" value="5" required></label></div><p class="hint">只对支持该参数的算法生效。缺失值处理、数值标准化和类别编码随模型保存，预测时自动复用。</p></details>
+      <div class="action-row"><button id="train-button" class="button primary" type="button" disabled>开始训练所选算法</button><p id="train-help" class="hint">请先上传数据并选择目标和输入字段。</p></div>
+      <div id="job-panel" class="job-panel" hidden aria-live="polite"><div class="job-heading"><strong id="job-status">准备训练</strong><span id="job-percent">0%</span></div><progress id="job-progress" value="0" max="1"></progress><p id="job-message" class="hint"></p></div>
+      <div id="results-panel" hidden><div class="field-heading"><h3>训练结果</h3><span class="hint">各模型使用相同划分，训练集与测试集指标分别展示。</span></div><div id="results-table" class="table-scroll"></div><div id="failure-list"></div><p class="hint">测试结果说明该数据集上的表现，不自动代表现场设备的效果。系统不会替换原有四场景模型。</p></div>
+    </section>
+
+    <section class="card" aria-labelledby="predict-heading">
+      <div class="section-heading"><span class="step-number">03</span><div><h2 id="predict-heading">选择任意已训练模型，接着预测</h2><p>可以随时切换模型，不需要重新训练。同一份新数据可以交给不同模型比较。</p></div></div>
+      <div class="model-picker"><label class="field">用于预测的模型<select id="model-select"><option value="">先完成训练，或选择历史模型</option></select></label><button id="refresh-models" class="button secondary" type="button">刷新历史模型</button></div>
+      <div id="prediction-empty" class="empty-state">完成训练后，所有成功模型会出现在上方列表。历史模型使用各自保存的输入规则。</div>
+      <div id="prediction-content" hidden>
+        <div id="model-summary" class="model-summary"></div>
+        <div class="prediction-tabs" role="tablist" aria-label="预测方式"><button id="single-tab" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="single-panel">填写一条数据</button><button id="batch-tab" class="tab" type="button" role="tab" aria-selected="false" aria-controls="batch-panel">上传批量数据</button></div>
+        <div id="single-panel" role="tabpanel" aria-labelledby="single-tab"><form id="single-form"><div id="single-inputs" class="config-grid"></div><button id="predict-button" class="button primary" type="submit">使用所选模型预测</button></form></div>
+        <div id="batch-panel" role="tabpanel" aria-labelledby="batch-tab" hidden><p class="hint">新表必须包含此模型要求的输入字段；不需要填写预测目标。多余列会保留在结果中。</p><div class="upload-row"><label class="file-picker"><span>选择新的 CSV / Excel</span><input id="prediction-file" type="file" accept=".csv,.xlsx"></label><button id="batch-button" class="button primary" type="button">批量预测</button><button id="download-input-template" class="small-button" type="button">下载输入模板</button></div></div>
+        <div id="prediction-results" class="prediction-results" hidden aria-live="polite"><div class="field-heading"><h3 id="prediction-title">预测结果</h3><button id="download-results" class="button secondary" type="button">下载结果 CSV</button></div><p id="prediction-description" class="hint"></p><div id="prediction-summary"></div><div id="prediction-table" class="table-scroll"></div><p id="prediction-truncation" class="hint"></p></div>
+      </div>
+    </section>
+    <footer>Multimodel · 自定义训练与预测工作台 <span>模型和评估记录保存在当前平台，重启后可继续选择。</span></footer>
+  </div>
+</body>
+</html>

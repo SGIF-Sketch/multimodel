@@ -1,0 +1,6 @@
+[
+  "eeg_engagement_index_delta_baseline",
+  "eeg_alpha_rel_mean_delta_baseline",
+  "gsr_arousal_z",
+  "hr_delta_baseline"
+]
